@@ -57,7 +57,8 @@ function setupGallery(section) {
         .replace('{name}', slides[i].getAttribute('aria-label'))
         .replace('{current}', String(i + 1))
         .replace('{total}', String(slides.length));
-      if (visibleChapter === section && location.hash !== '#details-' + slides[i].id)
+      const activePanel = document.getElementById(location.hash.slice(1))?.closest('.details');
+      if (visibleChapter === section && activePanel?.id !== 'details-' + slides[i].id)
         history.replaceState(null, '', '#' + slides[i].id);
     }
   }
@@ -145,7 +146,7 @@ for (const button of document.querySelectorAll('.expand')) {
   const panel = panelFor(button);
   const close = () => {
     collapse(button);
-    if (location.hash === '#' + panel.id) {
+    if (panel.contains(document.getElementById(location.hash.slice(1)))) {
       const parent = button.closest('.slide') ?? button.closest('.chapter');
       history.replaceState(null, '', '#' + parent.id);
     }
@@ -171,7 +172,7 @@ for (const button of document.querySelectorAll('.expand')) {
   });
   panel.querySelector('.close').addEventListener('click', close);
   panel.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
+    if (e.key === 'Escape' && !e.target.closest('dialog')) close();
   });
 }
 chapters.forEach(setupGallery);
@@ -194,14 +195,15 @@ addEventListener('scroll', updateChapter, { passive: true });
 addEventListener('resize', updateChapter);
 function openHash() {
   const target = document.getElementById(location.hash.slice(1));
-  if (!target?.matches('.slide, .details')) return;
+  if (!target?.matches('.slide, .details, .details [data-highlight]')) return;
   const section = target.closest('.chapter');
-  const details = target.classList.contains('details');
-  const slideId = details ? target.id.slice('details-'.length) : target.id;
+  const details = target.closest('.details');
+  const slideId = details ? details.id.slice('details-'.length) : target.id;
   galleries.get(section)?.selectHash(slideId);
   if (details) {
-    const button = section.querySelector(`[aria-controls="${target.id}"]`);
+    const button = section.querySelector(`[aria-controls="${details.id}"]`);
     revealDetails(button);
+    if (target !== details) target.focus({ preventScroll: true });
     target.scrollIntoView({ behavior: 'instant' });
   } else {
     section.scrollIntoView({ behavior: 'instant' });
@@ -210,6 +212,7 @@ function openHash() {
 openHash();
 addEventListener('hashchange', openHash);
 addEventListener('keydown', (e) => {
+  if (e.target.closest('dialog')) return;
   if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(e.key))
     return;
   const gallery = galleries.get(visibleChapter);

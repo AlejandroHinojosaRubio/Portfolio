@@ -29,7 +29,7 @@ export const slides = [
     group: 'experience',
     title: ['Restaurant', 'Brands', 'International'],
     palette: ['#fff8f1', '#fbe4d9', '#ffcfbc', '#a6503e'],
-    sections: ['loyalty', 'tracing', 'promotion'],
+    sections: ['loyalty', 'tracing'],
   },
   {
     id: 'eisi',
@@ -49,7 +49,7 @@ export const slides = [
     group: 'education',
     title: ['Universitat', 'Oberta de', 'Catalunya'],
     palette: ['#f2f8fc', '#dce9fc', '#c4f1f0', '#44669b'],
-    sections: ['distributedSystems', 'thesis', 'courses'],
+    sections: ['distributedSystems', 'thesis'],
   },
   {
     id: 'sjo',
@@ -57,6 +57,16 @@ export const slides = [
     title: ['Sant Josep', 'Obrer'],
     palette: ['#fff8f7', '#f7e3ed', '#f5d6d4', '#95546b'],
     sections: ['microcomputing', 'administration', 'programming'],
+  },
+  {
+    id: 'sitnal',
+    group: 'projects',
+    title: ['Sitnal'],
+    palette: ['#f2faf8', '#dceafc', '#c9f0e2', '#396e8a'],
+    roles: ['productOwner', 'projectManager', 'cto', 'designer'],
+    sections: ['architecture', 'agents', 'copilot'],
+    decisions: ['evidence', 'regression', 'audit', 'runtime'],
+    links: [['sembat', '#details-sembat']],
   },
   {
     id: 'trackmania',
@@ -72,19 +82,15 @@ export const slides = [
     ],
   },
   {
-    id: 'sitnal',
-    group: 'projects',
-    title: ['Sitnal'],
-    palette: ['#f2faf8', '#dceafc', '#c9f0e2', '#396e8a'],
-    sections: ['product', 'architecture', 'agents'],
-    links: [['sembat', '#details-sembat']],
-  },
-  {
     id: 'sembat',
     group: 'projects',
     title: ['S’Embat', 'Boats'],
     palette: ['#faf9f2', '#e1eef4', '#c7e1ef', '#456d85'],
-    sections: ['website', 'seo'],
+    sections: ['website', 'operations'],
+    metrics: {
+      website: ['visitors', 'opened', 'booked'],
+      operations: ['records', 'overlaps', 'rentals'],
+    },
     links: [
       ['website', 'https://www.sembatboats.com/en/'],
       ['sitnal', '#details-sitnal'],
@@ -93,8 +99,8 @@ export const slides = [
   {
     id: 'paddle',
     group: 'projects',
-    title: ['Paddle', 'Sant Elm'],
+    title: ['Paddle Surf', 'Sant Elm'],
     palette: ['#fff8f1', '#ffebd4', '#cdebe7', '#8d6240'],
-    sections: ['localSearch', 'seo'],
+    sections: ['localSearch', 'channels'],
   },
 ];

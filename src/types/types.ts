@@ -37,6 +37,7 @@ export type Education = {
 };
 
 export type Certification = {
+  key: string;
   title: string;
   issuer: string;
   date: string;

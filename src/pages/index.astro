@@ -1,5 +1,9 @@
 ---
 import LanguageSelector from '../components/LanguageSelector.astro';
+import Certifications from '../components/Certifications.astro';
+import WalletPass from '../components/WalletPass.astro';
+import DecisionNotes from '../components/DecisionNotes.astro';
+import ProjectMetrics from '../components/ProjectMetrics.astro';
 import Translation from '../components/Translation.astro';
 import { translatedAttributes } from '../studio/i18n.js';
 import Office from '../components/Office.astro';
@@ -208,6 +212,18 @@ const arrow =
                             <span aria-hidden="true" />
                           </button>
                         )}
+                        {id === 'education' && (
+                          <a href="#certifications" class="jump-link">
+                            <Translation id="education.gallery.certificatesLink" />
+                            <Fragment set:html={arrow} />
+                          </a>
+                        )}
+                        {item.id === 'rbi' && (
+                          <a href="#rbi-hackathon" class="jump-link">
+                            <Translation id="experience.rbi.slide.hackathonLink" />
+                            <Fragment set:html={arrow} />
+                          </a>
+                        )}
                         {!group && (
                           <>
                             <a
@@ -265,15 +281,40 @@ const arrow =
             )}
             {entries.map((item) => (
               <div class="details" id={'details-' + item.id} hidden>
-                <Translation as="h4" id={item.details + '.heading'} />
+                {item.roles ? (
+                  <div class="case-intro">
+                    <div>
+                      <Translation as="h4" id={item.details + '.heading'} />
+                      <Translation as="p" id={item.details + '.intro'} />
+                    </div>
+                    <dl>
+                      {item.roles.map((role) => (
+                        <div>
+                          <Translation as="dt" id={item.details + '.roles.' + role + '.title'} />
+                          <Translation as="dd" id={item.details + '.roles.' + role + '.body'} />
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ) : (
+                  <Translation as="h4" id={item.details + '.heading'} />
+                )}
                 <div class="facts">
                   {item.sections.map((topic) => (
                     <div>
                       <Translation as="h5" id={item.details + '.' + topic + '.title'} />
+                      {item.metrics?.[topic] && (
+                        <ProjectMetrics
+                          prefix={item.details + '.' + topic}
+                          metrics={item.metrics[topic]}
+                        />
+                      )}
                       <Translation as="p" id={item.details + '.' + topic + '.body'} />
                     </div>
                   ))}
                 </div>
+                {item.id === 'rbi' && <WalletPass />}
+                {item.decisions && <DecisionNotes prefix={item.details} topics={item.decisions} />}
                 {item.links && (
                   <div class="links">
                     {item.links.map(([text, link]) => (
@@ -289,6 +330,7 @@ const arrow =
                 </button>
               </div>
             ))}
+            {id === 'education' && <Certifications />}
           </div>
         </section>
       ))}

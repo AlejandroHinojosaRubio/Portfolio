@@ -111,6 +111,10 @@
     "en": "View studies",
     "es": "Ver formación"
   },
+  "education.gallery.certificatesLink": {
+    "en": "Certificates & courses",
+    "es": "Certificados y cursos"
+  },
   "profile.hero.profession": {
     "en": "Software Engineer",
     "es": "Ingeniero de software"
@@ -227,6 +231,10 @@
     "en": "I integrated Blue Light Card into Burger King UK’s loyalty programme on an event-driven AWS platform serving millions of customers. I was promoted to Software Engineer II after 15 months.",
     "es": "Integré Blue Light Card en el programa de fidelización de Burger King en Reino Unido, en una plataforma de AWS orientada a eventos con millones de clientes. Ascendí a ingeniero de software II a los 15 meses."
   },
+  "experience.rbi.slide.hackathonLink": {
+    "en": "Hackathon 2024",
+    "es": "Hackathon 2024"
+  },
   "experience.rbi.details.heading": {
     "en": "How a loyalty discount works across services",
     "es": "Cómo se aplica un descuento entre varios servicios"
@@ -247,13 +255,33 @@
     "en": "I helped define how the app, GraphQL gateway, backend services, DynamoDB and external APIs exchanged data. During incidents, I used logs and real-time monitoring to find where a request failed and worked with the teams involved to fix it.",
     "es": "Ayudé a definir cómo intercambiaban datos la aplicación, la puerta de enlace de GraphQL, los servicios de backend, DynamoDB y las API externas. Ante una incidencia, usaba registros y monitorización en tiempo real para localizar el fallo y resolverlo con los equipos implicados."
   },
-  "experience.rbi.details.promotion.title": {
-    "en": "A QR wallet for Burger King kiosks",
-    "es": "Una cartera digital para los quioscos de Burger King"
+  "experience.rbi.details.hackathon.award": {
+    "en": "RBI Hackathon 2024 · Winning team",
+    "es": "Hackathon de RBI 2024 · Equipo ganador"
   },
-  "experience.rbi.details.promotion.body": {
-    "en": "I was promoted in December 2023. The next year, our team of three won RBI’s internal hackathon with a mobile wallet prototype. Customers could scan a dynamic QR code at a Burger King kiosk to identify themselves and redeem points.",
-    "es": "Ascendí en diciembre de 2023. Al año siguiente, nuestro equipo de tres personas ganó el hackathon interno de RBI con un prototipo de cartera digital. Los clientes podían identificarse en los quioscos de Burger King y canjear puntos con un código QR dinámico."
+  "experience.rbi.details.hackathon.title": {
+    "en": "A Burger King pass in your wallet",
+    "es": "Tu tarjeta de Burger King en Wallet"
+  },
+  "experience.rbi.details.hackathon.body": {
+    "en": "Our team of three won RBI’s internal hackathon with a prototype loyalty pass for Apple Wallet and Google Wallet. Customers could scan the dynamic QR code at a Burger King kiosk to sign in and redeem points without opening or even installing the Burger King app.",
+    "es": "Ganamos el hackathon interno de RBI en un equipo de tres personas. Creamos un prototipo de tarjeta de fidelización para Apple Wallet y Google Wallet. El cliente escaneaba su QR dinámico en el quiosco para identificarse y canjear puntos sin abrir ni instalar la app de Burger King."
+  },
+  "experience.rbi.details.hackathon.watch": {
+    "en": "Watch the demo",
+    "es": "Ver el vídeo"
+  },
+  "experience.rbi.details.hackathon.videoTitle": {
+    "en": "Burger King wallet pass · RBI Hackathon 2024",
+    "es": "Tarjeta de Burger King en Wallet · Hackathon de RBI 2024"
+  },
+  "experience.rbi.details.hackathon.drive": {
+    "en": "Open in Google Drive",
+    "es": "Abrir en Google Drive"
+  },
+  "experience.rbi.details.hackathon.close": {
+    "en": "Close video",
+    "es": "Cerrar vídeo"
   },
   "experience.eisi.galleryLabel": {
     "en": "EISI SOFT",
@@ -379,14 +407,6 @@
     "en": "For my final project, I’m considering an experiment comparing centralised and decentralised coordination. The idea is to give both systems the same event stream, introduce the same faults and measure how long each takes to recover.",
     "es": "Para el TFG estoy valorando un experimento que compare la coordinación centralizada y la descentralizada. La idea es someter ambos sistemas al mismo flujo de eventos, introducir los mismos fallos y medir cuánto tarda cada uno en recuperarse."
   },
-  "education.uoc.details.courses.title": {
-    "en": "Alongside my degree",
-    "es": "Formación complementaria"
-  },
-  "education.uoc.details.courses.body": {
-    "en": "I’ve also taken courses in AWS Cloud Technical Essentials, Clean Code, NestJS Fundamentals and schema-first GraphQL.",
-    "es": "También he hecho cursos de AWS Cloud Technical Essentials, Clean Code, NestJS Fundamentals y GraphQL con un enfoque basado en esquemas."
-  },
   "education.sjo.galleryLabel": {
     "en": "Sant Josep Obrer",
     "es": "Sant Josep Obrer"
@@ -431,6 +451,78 @@
     "en": "Writing scripts to manage systems led me to programming. During my second course I learnt PHP, worked with a design school on Azure and started learning JavaScript in my spare time.",
     "es": "Empecé a programar escribiendo scripts para administrar sistemas. En el grado superior aprendí PHP, trabajé con una escuela de diseño en Azure y empecé a estudiar JavaScript en mi tiempo libre."
   },
+  "education.certificates.heading": {
+    "en": "Professional certifications",
+    "es": "Certificaciones profesionales"
+  },
+  "education.certificates.credential": {
+    "en": "Credential ID",
+    "es": "ID de credencial"
+  },
+  "education.certificates.open": {
+    "en": "View certificate",
+    "es": "Ver certificado"
+  },
+  "education.certificates.graphql.title": {
+    "en": "NestJS GraphQL — Schema‑first approach",
+    "es": "NestJS GraphQL — Schema‑first approach"
+  },
+  "education.certificates.graphql.issuer": {
+    "en": "NestJS",
+    "es": "NestJS"
+  },
+  "education.certificates.graphql.date": {
+    "en": "Mar 2025",
+    "es": "Mar 2025"
+  },
+  "education.certificates.nestjs.title": {
+    "en": "NestJS Fundamentals",
+    "es": "NestJS Fundamentals"
+  },
+  "education.certificates.nestjs.issuer": {
+    "en": "NestJS",
+    "es": "NestJS"
+  },
+  "education.certificates.nestjs.date": {
+    "en": "Feb 2025",
+    "es": "Feb 2025"
+  },
+  "education.certificates.cleanCode.title": {
+    "en": "Clean Code",
+    "es": "Clean Code"
+  },
+  "education.certificates.cleanCode.issuer": {
+    "en": "Udemy",
+    "es": "Udemy"
+  },
+  "education.certificates.cleanCode.date": {
+    "en": "2024",
+    "es": "2024"
+  },
+  "education.certificates.aws.title": {
+    "en": "AWS Cloud Technical Essentials",
+    "es": "AWS Cloud Technical Essentials"
+  },
+  "education.certificates.aws.issuer": {
+    "en": "Coursera",
+    "es": "Coursera"
+  },
+  "education.certificates.aws.date": {
+    "en": "2021",
+    "es": "2021"
+  },
+  "education.courses.heading": {
+    "en": "Additional courses",
+    "es": "Otros cursos"
+  },
+  "education.courses.svelte.title": {
+    "en": "Svelte Tutorial and Projects Course",
+    "es": "Svelte Tutorial and Projects Course"
+  },
+  "education.courses.trading.title": {
+    "en": "Introduction to Algorithmic Trading in Forex and CFDs",
+    "es": "Introducción al Trading Algorítmico en Forex y CFDs"
+  },
   "projects.gallery.previousButton": {
     "en": "Previous item in Projects",
     "es": "Proyecto anterior"
@@ -442,6 +534,126 @@
   "projects.gallery.detailsButton": {
     "en": "Explore project",
     "es": "Ver proyecto"
+  },
+  "projects.sitnal.galleryLabel": {
+    "en": "Sitnal",
+    "es": "Sitnal"
+  },
+  "projects.sitnal.slide.period": {
+    "en": "v2.0.0 · 28 Sep 2026",
+    "es": "v2.0.0 · 28 sept 2026"
+  },
+  "projects.sitnal.slide.role": {
+    "en": "Product, design and engineering",
+    "es": "Producto, diseño e ingeniería"
+  },
+  "projects.sitnal.slide.description": {
+    "en": "I turned a general booking tool into a platform for boat charter companies. I designed the booking experience, led development and launched v2 with its first customer, S’Embat Boats.",
+    "es": "Convertí un gestor de reservas genérico en una plataforma para empresas de chárter náutico. Diseñé la experiencia de reserva, dirigí el desarrollo y lancé la v2 con su primer cliente, S’Embat Boats."
+  },
+  "projects.sitnal.details.heading": {
+    "en": "How I built Sitnal",
+    "es": "Cómo construí Sitnal"
+  },
+  "projects.sitnal.details.intro": {
+    "en": "It took 13 months to go from the first commit to v2. S’Embat Boats uses Sitnal to manage bookings. I kept Stripe payments and the AI copilot disabled in production.",
+    "es": "Del primer commit a la v2 pasaron 13 meses. S’Embat Boats ya gestiona sus reservas con Sitnal. Decidí dejar los cobros con Stripe y el copiloto de IA desactivados en producción."
+  },
+  "projects.sitnal.details.roles.productOwner.title": {
+    "en": "Product Owner",
+    "es": "Product Owner"
+  },
+  "projects.sitnal.details.roles.productOwner.body": {
+    "en": "After studying two storms, I prioritised helping operators offer new dates to customers who cancelled.",
+    "es": "Tras analizar dos temporales, di prioridad a que el operador pudiera ofrecer nuevas fechas a quienes cancelaban."
+  },
+  "projects.sitnal.details.roles.projectManager.title": {
+    "en": "Project Manager",
+    "es": "Project Manager"
+  },
+  "projects.sitnal.details.roles.projectManager.body": {
+    "en": "I planned the v2 release and rehearsed all 51 migrations on a copy of the production database.",
+    "es": "Planifiqué el lanzamiento de la v2 y ensayé sus 51 migraciones sobre una copia de la base de datos de producción."
+  },
+  "projects.sitnal.details.roles.cto.title": {
+    "en": "CTO",
+    "es": "CTO"
+  },
+  "projects.sitnal.details.roles.cto.body": {
+    "en": "I chose a multi-tenant modular monolith built with NestJS, Next.js and PostgreSQL.",
+    "es": "Elegí un monolito modular con NestJS, Next.js y PostgreSQL para dar servicio a varias empresas con datos aislados."
+  },
+  "projects.sitnal.details.roles.designer.title": {
+    "en": "Product Designer",
+    "es": "Diseñador de producto"
+  },
+  "projects.sitnal.details.roles.designer.body": {
+    "en": "I designed the booking flow and how operators review and approve the copilot’s proposals.",
+    "es": "Diseñé el flujo de reserva y la forma en que el operador revisa y aprueba las propuestas del copiloto."
+  },
+  "projects.sitnal.details.architecture.title": {
+    "en": "Preventing double bookings",
+    "es": "Cómo evité las reservas dobles"
+  },
+  "projects.sitnal.details.architecture.body": {
+    "en": "Two people can see the same boat as available. I take a PostgreSQL advisory lock for that boat and check availability again inside the transaction. A GiST exclusion constraint rejects overlapping time ranges even if a write bypasses the application check.",
+    "es": "Dos personas pueden ver el mismo barco disponible a la vez. Para evitar una doble reserva, bloqueo el barco en PostgreSQL y vuelvo a comprobar la disponibilidad en la misma transacción. Una restricción de exclusión GiST impide los solapamientos incluso si la aplicación se salta esa comprobación."
+  },
+  "projects.sitnal.details.agents.title": {
+    "en": "My lab for AI-assisted engineering",
+    "es": "Mi laboratorio de desarrollo con IA"
+  },
+  "projects.sitnal.details.agents.body": {
+    "en": "I wrote 24 rules for five AI agents covering product, technical design, backend, frontend and security. They wrote much of the code. I reviewed and approved every merge and deployment. When a stale comment led to every scheduled job running six times in production, I learnt to turn rules into tests.",
+    "es": "Escribí 24 reglas para cinco agentes de IA especializados en producto, diseño técnico, backend, frontend y seguridad. Escribieron buena parte del código. Revisé y aprobé cada integración y despliegue. Un comentario obsoleto hizo que cada tarea programada se ejecutara seis veces en producción. Aprendí a convertir las reglas en pruebas."
+  },
+  "projects.sitnal.details.copilot.title": {
+    "en": "A copilot that needs approval",
+    "es": "Un copiloto que pide permiso"
+  },
+  "projects.sitnal.details.copilot.body": {
+    "en": "In development, the copilot can read, calculate and propose changes. Only the operator can approve them. The server recalculates every amount. I tested Stripe Connect in the sandbox, with payments routed directly to the operator’s account.",
+    "es": "En desarrollo, el copiloto puede leer, calcular y proponer cambios. Solo el operador puede aprobarlos. El servidor recalcula cada importe. Validé Stripe Connect en su entorno de pruebas, con los cobros dirigidos a la cuenta del operador."
+  },
+  "projects.sitnal.details.decisions.heading": {
+    "en": "Decisions and lessons",
+    "es": "Decisiones y aprendizajes"
+  },
+  "projects.sitnal.details.regression.title": {
+    "en": "How I stopped duplicate scheduled jobs",
+    "es": "Cómo eliminé las ejecuciones duplicadas"
+  },
+  "projects.sitnal.details.regression.body": {
+    "en": "A comment said it was safe to register the scheduler in several modules. Under NestJS 11 each registration created a separate scheduler. I moved registration to the root module and added a regression test that loads the real module graph. A second registration now fails the test.",
+    "es": "Un comentario decía que registrar el planificador en varios módulos era inocuo. En NestJS 11 cada registro creaba otro planificador. Centralicé el registro en el módulo raíz y añadí una prueba de regresión que carga el grafo real de módulos. Si alguien vuelve a registrarlo, la prueba falla."
+  },
+  "projects.sitnal.details.evidence.title": {
+    "en": "How two storms changed the product",
+    "es": "Cómo dos temporales cambiaron el producto"
+  },
+  "projects.sitnal.details.evidence.body": {
+    "en": "I reconstructed two storms from S’Embat’s booking records. During the August storm, one boat still had bookings on all five days. Cancelling the whole fleet would have disrupted those trips. Across both storms, six customers cancelled and none received an offer for another date. I shifted the copilot’s priority to suggesting new dates for the operator to offer.",
+    "es": "Reconstruí dos temporales con las reservas de S’Embat. En agosto, un barco mantuvo reservas los cinco días del temporal. Cancelar toda la flota habría afectado a esas salidas. En los dos episodios, seis clientes cancelaron y ninguno recibió una alternativa. Reorienté el copiloto para que su primera propuesta fuera buscar otras fechas que el operador pudiera ofrecerles."
+  },
+  "projects.sitnal.details.runtime.title": {
+    "en": "Why I kept the agent runtime",
+    "es": "Por qué conservé el motor del agente"
+  },
+  "projects.sitnal.details.runtime.body": {
+    "en": "I measured the codebase before deciding whether to rewrite the agent runtime. Documentation accounted for 48% of the lines and tests for another 24%. The agent loop itself was 1,538 lines, about 1% of the total. I kept the existing architecture.",
+    "es": "Antes de decidir si reescribía el motor del agente, medí el tamaño de cada parte del proyecto. La documentación ocupaba el 48 % de las líneas y las pruebas otro 24 %. El bucle del agente tenía 1.538 líneas, cerca del 1 % del total. Decidí conservar la arquitectura."
+  },
+  "projects.sitnal.details.audit.title": {
+    "en": "The loop that used 90% of the monthly AI budget",
+    "es": "El bucle que consumió el 90 % del presupuesto mensual de IA"
+  },
+  "projects.sitnal.details.audit.body": {
+    "en": "An audit of 33 proposals in development found 12 regenerations for one booking in 12 hours. The usage counter also missed 28% of the tokens. I approved the decision to keep the copilot off in production until each case has a single active proposal and the token count matches actual usage.",
+    "es": "Al auditar 33 propuestas en desarrollo, detectamos 12 regeneraciones para una sola reserva en 12 horas. Además, el contador omitió el 28 % de los tokens. Validé la decisión de mantener el copiloto apagado en producción hasta que cada caso tenga una sola propuesta activa y el recuento coincida con el consumo real."
+  },
+  "projects.sitnal.details.links.sembat": {
+    "en": "See S’Embat’s season data",
+    "es": "Ver los datos de la temporada de S’Embat"
   },
   "projects.trackmania.galleryLabel": {
     "en": "Trackmania",
@@ -483,133 +695,141 @@
     "en": "Watch the prototype on LinkedIn",
     "es": "Ver el prototipo en LinkedIn"
   },
-  "projects.sitnal.galleryLabel": {
-    "en": "Sitnal",
-    "es": "Sitnal"
-  },
-  "projects.sitnal.slide.period": {
-    "en": "In production",
-    "es": "En producción"
-  },
-  "projects.sitnal.slide.role": {
-    "en": "Booking management software",
-    "es": "Gestor de reservas"
-  },
-  "projects.sitnal.slide.description": {
-    "en": "I built the booking system that S’Embat Boats uses to manage reservations for its fleet. I also built the website where customers first discover the boats.",
-    "es": "Creé el sistema con el que S’Embat Boats gestiona las reservas de su flota. También desarrollé la web donde los clientes descubren las embarcaciones."
-  },
-  "projects.sitnal.details.heading": {
-    "en": "Behind a boat booking at S’Embat",
-    "es": "Cómo se gestiona una reserva en S’Embat"
-  },
-  "projects.sitnal.details.product.title": {
-    "en": "From enquiry to reservation",
-    "es": "De la consulta a la reserva"
-  },
-  "projects.sitnal.details.product.body": {
-    "en": "The website helps visitors choose a boat and contact S’Embat. Once an enquiry turns into a reservation, the team uses Sitnal to keep track of which boat is booked and when.",
-    "es": "La web ayuda a los visitantes a elegir un barco y contactar con S’Embat. Cuando una consulta se convierte en reserva, el equipo utiliza Sitnal para saber qué embarcación está reservada y para cuándo."
-  },
-  "projects.sitnal.details.architecture.title": {
-    "en": "What a confirmation means",
-    "es": "Qué implica confirmar una reserva"
-  },
-  "projects.sitnal.details.architecture.body": {
-    "en": "A customer needs to know that a boat is theirs for a particular time. The team needs to know it’s no longer available. Those two views of the same booking have to agree even when two customers ask for the same slot.",
-    "es": "El cliente necesita saber que tiene el barco reservado para una franja concreta. El equipo necesita saber que ya no está disponible. Ambas vistas de la reserva deben coincidir incluso cuando dos clientes piden el mismo barco a la misma hora."
-  },
-  "projects.sitnal.details.agents.title": {
-    "en": "Working with dedicated AI agents",
-    "es": "Cómo trabajo con agentes de IA"
-  },
-  "projects.sitnal.details.agents.body": {
-    "en": "With Sitnal, I started using dedicated AI agents and keeping project context in files. That changed how I break down a task. I have to be explicit about what the agent needs to know and what I’ll check when I review its work.",
-    "es": "Con Sitnal empecé a utilizar agentes de IA especializados y a guardar el contexto del proyecto en archivos. Eso cambió mi forma de dividir las tareas. Tengo que concretar qué necesita saber cada agente y qué voy a comprobar al revisar su trabajo."
-  },
-  "projects.sitnal.details.links.sembat": {
-    "en": "Explore the S’Embat website project",
-    "es": "Ver el proyecto web de S’Embat"
-  },
   "projects.sembat.galleryLabel": {
     "en": "S’Embat Boats",
     "es": "S’Embat Boats"
   },
   "projects.sembat.slide.period": {
-    "en": "Commercial website",
-    "es": "Web comercial"
+    "en": "Commercial website · 2026 season",
+    "es": "Web comercial · Temporada 2026"
   },
   "projects.sembat.slide.role": {
-    "en": "Web development & SEO",
-    "es": "Desarrollo web y SEO"
+    "en": "Web development & booking analytics",
+    "es": "Desarrollo web y análisis de reservas"
   },
   "projects.sembat.slide.description": {
-    "en": "I built and deployed S’Embat’s boat charter website with Astro and TypeScript. Visitors can explore the fleet and contact the team about a boat.",
-    "es": "Desarrollé y publiqué la web de alquiler de barcos de S’Embat con Astro y TypeScript. Los visitantes pueden consultar la flota y preguntar por una embarcación."
+    "en": "I built the charter website with Astro and TypeScript. Between 1 May and 13 September 2026, Mixpanel recorded 4,354 visitors. Of those, 620 opened the form and 117 booked.",
+    "es": "Creé la web de alquiler de barcos con Astro y TypeScript. Del 1 de mayo al 13 de septiembre de 2026, Mixpanel registró 4.354 visitantes. De ellos, 620 abrieron el formulario y 117 reservaron."
   },
   "projects.sembat.details.heading": {
-    "en": "The public side of S’Embat Boats",
-    "es": "La web pública de S’Embat Boats"
+    "en": "One season, two data sources",
+    "es": "Una temporada, dos fuentes de datos"
   },
   "projects.sembat.details.website.title": {
-    "en": "The fleet and the contact page",
-    "es": "La flota y el contacto"
+    "en": "Website activity",
+    "es": "Actividad en la web"
+  },
+  "projects.sembat.details.website.source": {
+    "en": "Mixpanel · 1 May – 13 Sep 2026",
+    "es": "Mixpanel · 1 may – 13 sept 2026"
+  },
+  "projects.sembat.details.website.visitors.value": {
+    "en": "4,354",
+    "es": "4.354"
+  },
+  "projects.sembat.details.website.visitors.label": {
+    "en": "Visitors",
+    "es": "Visitantes"
+  },
+  "projects.sembat.details.website.opened.value": {
+    "en": "620",
+    "es": "620"
+  },
+  "projects.sembat.details.website.opened.label": {
+    "en": "Opened the form",
+    "es": "Abrieron el formulario"
+  },
+  "projects.sembat.details.website.booked.value": {
+    "en": "117",
+    "es": "117"
+  },
+  "projects.sembat.details.website.booked.label": {
+    "en": "Booked online",
+    "es": "Reservaron en la web"
   },
   "projects.sembat.details.website.body": {
-    "en": "I built the fleet presentation and contact page with Astro, TypeScript and Tailwind CSS and deployed the site on Vercel. For the same team, I built Sitnal to manage the reservations that follow an enquiry.",
-    "es": "Creé la presentación de la flota y la página de contacto con Astro, TypeScript y Tailwind CSS. Desplegué la web en Vercel. Para el mismo equipo desarrollé Sitnal, donde gestionan las reservas que surgen de esas consultas."
+    "en": "I built the fleet and contact pages with Astro, TypeScript and Tailwind CSS and deployed them on Vercel. Mobile accounted for 84% of traffic. Of the people who opened the form, 18.9% went on to book.",
+    "es": "Desarrollé las páginas de flota y contacto con Astro, TypeScript y Tailwind CSS y las desplegué en Vercel. El 84 % del tráfico llegó desde móviles. El 18,9 % de quienes abrieron el formulario acabó reservando."
   },
-  "projects.sembat.details.seo.title": {
-    "en": "From organic visits to charter enquiries",
-    "es": "De la búsqueda orgánica a la consulta"
+  "projects.sembat.details.operations.title": {
+    "en": "Fleet operations before Sitnal v2",
+    "es": "La flota antes de Sitnal v2"
   },
-  "projects.sembat.details.seo.body": {
-    "en": "A summer spike in visits can reflect the charter season. For S’Embat, the useful comparison is between the same months in different years, looking at organic visits alongside enquiries about the fleet.",
-    "es": "Un pico de visitas en verano puede deberse a la temporada de alquiler. En S’Embat conviene comparar los mismos meses de distintos años y contrastar las visitas orgánicas con las consultas sobre la flota."
+  "projects.sembat.details.operations.source": {
+    "en": "Production database · 21 Apr – 13 Sep 2026",
+    "es": "Base de datos de producción · 21 abr – 13 sept 2026"
+  },
+  "projects.sembat.details.operations.records.value": {
+    "en": "340",
+    "es": "340"
+  },
+  "projects.sembat.details.operations.records.label": {
+    "en": "Booking records",
+    "es": "Registros de reserva"
+  },
+  "projects.sembat.details.operations.overlaps.value": {
+    "en": "0",
+    "es": "0"
+  },
+  "projects.sembat.details.operations.overlaps.label": {
+    "en": "Boat overlaps",
+    "es": "Solapamientos por barco"
+  },
+  "projects.sembat.details.operations.rentals.value": {
+    "en": "210",
+    "es": "210"
+  },
+  "projects.sembat.details.operations.rentals.label": {
+    "en": "Billed rentals",
+    "es": "Alquileres facturados"
+  },
+  "projects.sembat.details.operations.body": {
+    "en": "I checked the season’s records for overlaps on each boat. The database included 228 customers and 210 billed rentals across all channels. The review predates the 28 September v2 launch. Mixpanel counts people who booked online, while the database counts rentals.",
+    "es": "Revisé los registros de la temporada en busca de solapamientos por barco. La base de datos recogía 228 clientes y 210 alquileres facturados entre todos los canales. El análisis es anterior al lanzamiento de la v2 del 28 de septiembre. Mixpanel cuenta personas que reservaron en la web y la base de datos cuenta alquileres."
   },
   "projects.sembat.details.links.website": {
     "en": "Visit S’Embat Boats",
     "es": "Visitar S’Embat Boats"
   },
   "projects.sembat.details.links.sitnal": {
-    "en": "See how S’Embat uses Sitnal",
-    "es": "Ver cómo utiliza S’Embat el gestor de reservas"
+    "en": "Read the Sitnal engineering case study",
+    "es": "Ver cómo desarrollé Sitnal"
   },
   "projects.paddle.galleryLabel": {
-    "en": "Paddle Sant Elm",
-    "es": "Paddle Sant Elm"
+    "en": "Paddle Surf Sant Elm",
+    "es": "Paddle Surf Sant Elm"
   },
   "projects.paddle.slide.period": {
     "en": "Commercial website",
     "es": "Web comercial"
   },
   "projects.paddle.slide.role": {
-    "en": "Web development & SEO",
-    "es": "Desarrollo web y SEO"
+    "en": "Web development & local SEO",
+    "es": "Desarrollo web y SEO local"
   },
   "projects.paddle.slide.description": {
-    "en": "I built a website for a paddle sports business in Sant Elm to help people find local activities through search and get in touch from their phones.",
-    "es": "Creé la web de una empresa de deportes de remo en Sant Elm para que quienes buscan actividades en la zona puedan encontrarlas y contactar desde el móvil."
+    "en": "I built a mobile-friendly site for Paddle Surf Sant Elm. Visitors can find an activity, check the location and book via WhatsApp or the Trivity widget.",
+    "es": "Creé la web de Paddle Surf Sant Elm pensando en quienes buscan una actividad desde el móvil. Pueden localizar el negocio y reservar por WhatsApp o desde el widget de Trivity."
   },
   "projects.paddle.details.heading": {
-    "en": "From a local search to a customer enquiry",
-    "es": "De una búsqueda local al primer contacto"
+    "en": "From a local search to a booking",
+    "es": "De una búsqueda local a una reserva"
   },
   "projects.paddle.details.localSearch.title": {
-    "en": "Search intent and information architecture",
-    "es": "Intención de búsqueda y arquitectura de la información"
+    "en": "Finding the right activity",
+    "es": "Encontrar una actividad"
   },
   "projects.paddle.details.localSearch.body": {
-    "en": "I organised the site around the three things a visitor needs on a phone. They can see which activities are available, find the business in Sant Elm and contact the team.",
-    "es": "Organicé la web en torno a tres necesidades de quien busca desde el móvil. El visitante puede consultar las actividades disponibles, localizar el negocio en Sant Elm y contactar con el equipo."
+    "en": "I organised the site around the decisions a visitor makes in Sant Elm. They can see the activities on offer, find the meeting point and get in touch with the team from their phone.",
+    "es": "Organicé la web en torno a las decisiones de quien llega a Sant Elm. El visitante puede consultar las actividades disponibles, localizar el negocio y contactar con el equipo desde el móvil."
   },
-  "projects.paddle.details.seo.title": {
-    "en": "Performance and business metrics",
-    "es": "Rendimiento y métricas de negocio"
+  "projects.paddle.details.channels.title": {
+    "en": "Two ways to book",
+    "es": "Dos formas de reservar"
   },
-  "projects.paddle.details.seo.body": {
-    "en": "Search visibility shows whether people can find the business. Visits to activity pages and customer enquiries help distinguish casual browsing from interest in booking. Seasonal demand matters when comparing those figures.",
-    "es": "La visibilidad orgánica indica si la gente encuentra el negocio. Las visitas a las páginas de actividades y las consultas de clientes ayudan a distinguir una visita por curiosidad de la intención de reservar. Para interpretar esas cifras hay que tener en cuenta la temporada."
+  "projects.paddle.details.channels.body": {
+    "en": "Visitors can arrange a booking directly with the team on WhatsApp. Since 20 July 2026, they can also book through the Trivity widget on the website. Both routes run independently of Sitnal.",
+    "es": "Los visitantes pueden gestionar su reserva directamente con el equipo por WhatsApp. Desde el 20 de julio de 2026 también pueden reservar en la web mediante el widget de Trivity. Ambas vías funcionan de forma independiente de Sitnal."
   },
   "footer.backToTop": {
     "en": "Back to top",

@@ -1,64 +1,166 @@
 ---
-import { myResume } from "../data/resume";
+import Translation from './Translation.astro';
+import { myResume } from '../data/resume';
+const courses = ['svelte', 'trading'];
 ---
 
-<section
-  id="certifications"
-  class="py-12 sm:py-16 md:py-20 bg-white dark:bg-gray-900 transition-colors duration-300"
->
-  <div class="container mx-auto px-4">
-    <h2 class="text-2xl sm:text-3xl font-bold mb-8 sm:mb-12 text-center fade-in">Certifications</h2>
-
-    <div class="max-w-3xl mx-auto grid gap-6 sm:gap-8">
-      <div
-        class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 sm:p-6 shadow-md transition-all duration-300 hover:shadow-lg fade-in"
-      >
-        <h3 class="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Professional Certifications</h3>
-        <ul class="space-y-3 sm:space-y-4">
-          {
-            myResume.certifications.map((cert) => (
-              <li class="flex items-start">
-                <div class="flex-shrink-0 h-4 w-4 sm:h-5 sm:w-5 mt-1 text-indigo-600 dark:text-indigo-400">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clip-rule="evenodd"
-                    />
+<div id="certifications">
+  <section aria-labelledby="certificates-title">
+    <h3 id="certificates-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="9" r="7" />
+        <path d="m9.5 9 1.6 1.6 3.5-3.5M7 14 5.5 22l6.5-3 6.5 3-1.5-8" />
+      </svg>
+      <Translation id="education.certificates.heading" />
+    </h3>
+    <ul>
+      {myResume.certifications.map(({ key, id, skills, url }) => {
+        const prefix = 'education.certificates.' + key;
+        return (
+          <li>
+            <details>
+              <summary>
+                <span>
+                  <Translation id={prefix + '.title'} />
+                  <small>
+                    <Translation id={prefix + '.issuer'} /> · <Translation id={prefix + '.date'} />
+                  </small>
+                </span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m4 7 6 6 6-6" />
+                </svg>
+              </summary>
+              <p>{skills.join('\u00a0· ')}</p>
+              <p>
+                <Translation id="education.certificates.credential" /> {id}
+              </p>
+              {url && (
+                <a href={url}>
+                  <Translation id="education.certificates.open" />
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
                   </svg>
-                </div>
-                <div class="ml-2 sm:ml-3">
-                  <p class="font-medium text-base">{cert.title}</p>
-                  <p class="text-xs sm:text-base text-gray-600 dark:text-gray-400">
-                    {cert.issuer}, {cert.date}
-                  </p>
-                  <p class="text-xs sm:text-base text-gray-600 dark:text-gray-400">
-                    ID: {cert.id}
-                  </p>
-                  {cert?.url && (
-                    <p class="text-xs sm:text-base text-gray-600 dark:text-gray-400 break-all">
-                      <a href={cert.url} target="_blank">
-                        URL: {cert.url}
-                      </a>
-                    </p>
-                  )}
-                  <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4 mt-2 sm:mt-3">
-                    {cert.skills.map((skill) => (
-                      <span class="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 rounded text-xs sm:text-base">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+                </a>
+              )}
+            </details>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <section aria-labelledby="courses-title">
+    <h3 id="courses-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 6c-3-2-6-2-10-2v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14" />
+      </svg>
+      <Translation id="education.courses.heading" />
+    </h3>
+    <ul>
+      {courses.map((key) => (
+        <li>
+          <Translation id={'education.courses.' + key + '.title'} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  #certifications {
+    scroll-margin-top: var(--header);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(32px, 4vw, 72px);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(28px, 6vw, 100px);
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font: 635 clamp(24px, 2.15vw, 36px)/1.2 var(--display);
+    letter-spacing: -0.035em;
+    margin-bottom: 0.9em;
+  }
+  svg {
+    color: var(--accent);
+    width: 1em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    font-weight: 720;
+    line-height: 1.4;
+    text-wrap: pretty;
+    border-top: 1px solid var(--line);
+  }
+  summary,
+  section:last-child li {
+    padding-block: 1em;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    cursor: pointer;
+    list-style: none;
+    text-wrap: balance;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover,
+  details[open] summary {
+    color: var(--accent);
+  }
+  summary svg {
+    width: 1.25em;
+    transition: transform 0.25s;
+  }
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  small,
+  p {
+    display: block;
+    font-size: 0.88em;
+    color: var(--muted);
+    font-weight: 550;
+    overflow-wrap: anywhere;
+  }
+  small,
+  p + p {
+    margin-top: 0.35em;
+  }
+  details[open] {
+    padding-bottom: 1em;
+  }
+  a {
+    display: inline-flex;
+    font-size: 0.9em;
+    color: var(--accent);
+    min-height: 44px;
+    align-items: center;
+    gap: 0.35em;
+  }
+  a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 820px) {
+    #certifications {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

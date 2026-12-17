@@ -261,11 +261,12 @@ const myExperience: Experience[] = [
   
   const myCertifications: Certification[] = [
     {
+      key: "graphql",
       title: "Official NestJS Course - NestJS GraphQL - Schema-first approach",
       issuer: "NestJS",
       date: "2025",
       image: "",
-      id: "cert_xcns1cjwID",
+      id: "cert_xcns1cjw",
       skills: [
         "GraphQL",
         "NestJS",
@@ -276,11 +277,12 @@ const myExperience: Experience[] = [
       ],
     },
     {
+      key: "nestjs",
       title: "Official NestJS Course - NestJS Fundamentals",
       issuer: "NestJS",
       date: "2025",
       image: "",
-      id: "cert_xcns1cjwID",
+      id: "cert_pt492hm9",
       skills: [
         "NestJS",
         "TypeORM",
@@ -292,6 +294,7 @@ const myExperience: Experience[] = [
       ],
     },
     {
+      key: "cleanCode",
       title: "Clean Code",
       issuer: "Udemy",
       date: "2024",
@@ -301,6 +304,7 @@ const myExperience: Experience[] = [
       skills: ["Clean Code"],
     },
     {
+      key: "aws",
       title: "AWS Cloud Technical Essentials",
       issuer: "Coursera",
       date: "2021",

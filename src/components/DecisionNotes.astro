@@ -1,0 +1,90 @@
+---
+import Translation from './Translation.astro';
+
+interface Props {
+  prefix: string;
+  topics: string[];
+}
+
+const { prefix, topics } = Astro.props;
+---
+
+<div class="decisions">
+  <Translation as="h5" id={prefix + '.decisions.heading'} />
+  <div>
+    {topics.map((topic) => (
+      <details>
+        <summary>
+          <Translation id={prefix + '.' + topic + '.title'} />
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="m4 7 6 6 6-6" />
+          </svg>
+        </summary>
+        <Translation as="p" id={prefix + '.' + topic + '.body'} />
+      </details>
+    ))}
+  </div>
+</div>
+
+<style>
+  .decisions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(25px, 3.5vw, 68px);
+    border-block: 1px solid var(--line);
+    margin-top: clamp(28px, 4vw, 62px);
+  }
+  .decisions :global(h5) {
+    padding-top: 1em;
+    text-wrap: balance;
+  }
+  details + details {
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    cursor: pointer;
+    padding: 1.15em 0;
+    font-weight: 720;
+    list-style: none;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  svg {
+    flex: none;
+    color: var(--accent);
+    transition: transform 0.25s;
+  }
+  details[open] svg {
+    transform: rotate(180deg);
+  }
+  details[open] summary,
+  summary:hover {
+    color: var(--accent);
+  }
+  details :global(p) {
+    color: var(--muted);
+    padding: 0 0 1.4em;
+    text-wrap: pretty;
+    max-width: 72ch;
+  }
+  @media (max-width: 820px) {
+    .decisions {
+      display: block;
+    }
+  }
+</style>
