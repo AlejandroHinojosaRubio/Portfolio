@@ -1,3 +1,5 @@
+import { translate } from './i18n.js';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motion = () => (reduced.matches ? 'instant' : 'smooth');
 const chapters = Array.from(document.querySelectorAll('.chapter'));
@@ -51,8 +53,10 @@ function setupGallery(section) {
     pending = null;
     show(i);
     if (changed) {
-      message.textContent =
-        slides[i].getAttribute('aria-label') + ', ' + (i + 1) + ' of ' + slides.length;
+      message.textContent = translate('gallery.accessibility.position', document.documentElement.lang)
+        .replace('{name}', slides[i].getAttribute('aria-label'))
+        .replace('{current}', String(i + 1))
+        .replace('{total}', String(slides.length));
       if (visibleChapter === section && location.hash !== '#details-' + slides[i].id)
         history.replaceState(null, '', '#' + slides[i].id);
     }

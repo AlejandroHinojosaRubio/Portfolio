@@ -13,3 +13,9 @@ This portfolio is built with [Astro](https://astro.build/), [TailwindCSS](https:
 - **Astro Framework:** Leverages static site generation and performance benefits.
 - **TailwindCSS Styling:** Modern and customizable design.
 - **Dynamic Content:** Showcases projects, professional experience, education, and inspirational quotes.
+
+## Translations
+
+Edit [src/studio/translations.json](src/studio/translations.json) to change the English and Spanish copy. Each key describes where the text appears. For example, `experience.rbi.details.loyalty.title` is the heading of the loyalty section in the RBI details panel. Keep placeholders such as `{current}` in both languages.
+
+[src/studio/slides.js](src/studio/slides.js) defines the order, stable anchors, brand names, colors and links. The language switcher updates the current page in place and stores the preference in `portfolio.language` when browser storage is available.

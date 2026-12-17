@@ -1,0 +1,9 @@
+---
+import { translate } from '../studio/i18n.js';
+
+const { as: Tag = 'span', id, ...attributes } = Astro.props;
+---
+
+<Tag {...attributes} data-i18n={id}>
+  {translate(id)}
+</Tag>

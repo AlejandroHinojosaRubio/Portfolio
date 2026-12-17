@@ -13,7 +13,6 @@
     sans-serif;
   color: var(--ink);
   background: #f5f6fc;
-  scroll-padding-top: var(--header);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
@@ -112,6 +111,48 @@ footer .wrap,
   height: 2.55em;
   border: 2px solid #fff;
 }
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.35vw, 26px);
+}
+.language-selector {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #e7e9f4ab;
+}
+.language-selector button {
+  position: relative;
+  min-width: 36px;
+  min-height: 30px;
+  border-radius: 99px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 720;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.language-selector button::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.language-selector button[aria-pressed='true'] {
+  color: #4a528c;
+  background: white;
+  box-shadow: 0 1px 5px #30386223;
+}
+.language-selector button:hover {
+  color: var(--ink);
+}
+.contact .envelope {
+  display: none;
+}
 nav {
   position: absolute;
   left: 50%;
@@ -157,7 +198,7 @@ nav a[aria-current]:after {
   border-radius: 99px;
   gap: 1em;
 }
-.contact svg,
+.contact .arrow,
 .links svg,
 footer a:first-child svg {
   width: 1.2em;
@@ -188,8 +229,12 @@ footer a:first-child svg {
   background-color: var(--tint);
   mask-image: radial-gradient(ellipse 60% 83% at 100% 95%, black, transparent);
 }
+.chapter,
+.details {
+  scroll-margin-top: var(--header);
+}
 .slide[id] {
-  scroll-margin-top: var(--toolbar);
+  scroll-margin-top: calc(var(--header) + var(--toolbar));
 }
 .toolbar,
 .profile-bar {
@@ -397,7 +442,7 @@ footer {
   color: var(--ink);
   font-weight: 710;
 }
-.expand span {
+.expand span[aria-hidden] {
   position: relative;
   display: grid;
   place-items: center;
@@ -408,18 +453,18 @@ footer {
   border-radius: 50%;
   transition: transform 0.36s;
 }
-.expand span:before,
-.expand span:after {
+.expand span[aria-hidden]:before,
+.expand span[aria-hidden]:after {
   position: absolute;
   content: '';
   width: 11px;
   height: 1.5px;
   background: currentColor;
 }
-.expand span:after {
+.expand span[aria-hidden]:after {
   transform: rotate(90deg);
 }
-.expand[aria-expanded='true'] span {
+.expand[aria-expanded='true'] span[aria-hidden] {
   transform: rotate(45deg);
 }
 .actions .expand {
@@ -611,6 +656,17 @@ footer a:last-child svg {
     color: var(--accent);
   }
 }
+@media (min-width: 701px) and (max-width: 1199px) {
+  .bar nav {
+    position: static;
+    transform: none;
+    gap: clamp(12px, 1.8vw, 22px);
+  }
+  .contact {
+    gap: 0.55em;
+    padding-inline: 1em;
+  }
+}
 @media (max-width: 1150px) {
   :root {
     --pad: 4.8vw;
@@ -623,9 +679,6 @@ footer a:last-child svg {
   }
   .choices {
     gap: 1px;
-  }
-  nav {
-    gap: 2.1vw;
   }
   .desc {
     font-size: 15px;
@@ -644,10 +697,6 @@ footer a:last-child svg {
   .brand img {
     height: 42px;
     width: 42px;
-  }
-  nav {
-    left: 44%;
-    gap: 2.5vw;
   }
   .actions {
     gap: 0.55em;
@@ -690,7 +739,8 @@ footer a:last-child svg {
     gap: 0.5em;
     padding: 0.6em 1.05em;
   }
-  nav {
+  .bar nav {
+    position: absolute;
     inset: auto 0 4px;
     transform: none;
     justify-content: space-between;
@@ -901,7 +951,7 @@ footer a:last-child svg {
     width: 32px;
     height: 32px;
   }
-  nav {
+  .bar nav {
     position: static;
     transform: none;
     gap: 2vw;
@@ -982,6 +1032,29 @@ footer a:last-child svg {
   .expand {
     font-size: 12px;
     min-height: 34px;
+  }
+}
+@media (max-width: 535px) and (orientation: landscape) {
+  .primary {
+    padding-inline: 0.75em;
+    gap: 0.45em;
+    margin-right: 0;
+  }
+}
+@media (max-width: 435px), (max-width: 670px) and (max-height: 520px) and (orientation: landscape) {
+  .contact {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .contact span,
+  .contact .arrow {
+    display: none;
+  }
+  .contact .envelope {
+    display: block;
+    width: 19px;
+    height: 19px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

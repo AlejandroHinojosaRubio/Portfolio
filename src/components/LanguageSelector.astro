@@ -1,0 +1,37 @@
+---
+import { translatedAttributes } from '../studio/i18n.js';
+---
+
+<div
+  class="language-selector"
+  role="group"
+  {...translatedAttributes({ 'aria-label': 'header.language.label' })}
+  hidden
+>
+  <button
+    type="button"
+    data-language="en"
+    aria-pressed="true"
+    {...translatedAttributes({
+      'aria-label': 'header.language.english',
+      title: 'header.language.english',
+    })}
+  >
+    EN
+  </button>
+  <button
+    type="button"
+    data-language="es"
+    aria-pressed="false"
+    {...translatedAttributes({
+      'aria-label': 'header.language.spanish',
+      title: 'header.language.spanish',
+    })}
+  >
+    ES
+  </button>
+</div>
+
+<script>
+  import '../studio/language.js';
+</script>

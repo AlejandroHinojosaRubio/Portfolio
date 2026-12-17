@@ -1,3 +1,5 @@
+import { translate } from './i18n.js';
+
 // The steam and eyelids stay in small, independent areas of the illustration.
 function makePuff() {
   const sprite = document.createElement('canvas');
@@ -127,7 +129,9 @@ function setUpOffice(scene) {
   motion.addEventListener('click', () => {
     paused = !paused;
     motion.classList.toggle('paused', paused);
-    motion.setAttribute('aria-label', paused ? 'Resume scene animation' : 'Pause scene animation');
+    const key = paused ? 'profile.hero.office.resumeAnimation' : 'profile.hero.office.pauseAnimation';
+    motion.setAttribute('data-i18n-aria-label', key);
+    motion.setAttribute('aria-label', translate(key, document.documentElement.lang));
     sync();
   });
   pet.hidden = false;

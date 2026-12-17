@@ -1,4 +1,6 @@
 ---
+import { translatedAttributes } from '../studio/i18n.js';
+
 /** All layers use the same coordinates as the 1312 × 1199 illustration. */
 function region(x: number, y: number, width: number, height: number) {
   return {
@@ -13,7 +15,7 @@ function region(x: number, y: number, width: number, height: number) {
 <div class="art office">
   <img
     src="/studio/office.webp"
-    alt="Alejandro at his desk with a steaming coffee. His Labrador, Lara, rests in front with her paws crossed."
+    {...translatedAttributes({ alt: 'profile.hero.office.imageAlt' })}
     width="1312"
     height="1199"
     fetchpriority="high"
@@ -35,12 +37,24 @@ function region(x: number, y: number, width: number, height: number) {
     <canvas class="eyes" width="88" height="28" style={region(806, 799, 88, 28)}></canvas>
     <span class="sun" style={region(958, 184, 186, 186)}></span>
   </div>
-  <button class="lara" style={region(758, 762, 299, 249)} aria-label="Pet Lara" title="Pet Lara" hidden>
+  <button
+    class="lara"
+    style={region(758, 762, 299, 249)}
+    {...translatedAttributes({
+      'aria-label': 'profile.hero.office.petLara',
+      title: 'profile.hero.office.petLara',
+    })}
+    hidden
+  >
     <svg viewBox="0 0 32 32" aria-hidden="true">
       <path d="M16 28C12 24 2 17 2 10.5C2 2 12 1 16 8C20 1 30 2 30 10.5C30 17 20 24 16 28Z" />
     </svg>
   </button>
-  <button class="motion" aria-label="Pause scene animation" hidden>
+  <button
+    class="motion"
+    {...translatedAttributes({ 'aria-label': 'profile.hero.office.pauseAnimation' })}
+    hidden
+  >
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
       <path class="play" d="M6 3l14 9-14 9Z"></path>
