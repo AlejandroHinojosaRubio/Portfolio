@@ -1,0 +1,30 @@
+---
+import { svgMark } from '../studio/logos.js';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<div class="art" data-logo={id} aria-hidden="true">
+  <svg class="guides" viewBox="0 0 620 480" fill="none" stroke="currentColor">
+    <g class="grid-lines">
+      <path d="M22 104H598 M22 376H598 M96 28V452 M524 28V452 M14 240H606" />
+      <circle cx="310" cy="240" r="214" stroke-dasharray="3 7" />
+      <path d="M310 4V476" stroke-dasharray="3 7" />
+    </g>
+    {id === 'profile' && (
+      <g class="construction">
+        <path d="M67 434 227 47M256 47 308 434M460 47 403 434M535 46 477 434" />
+        <circle cx="230" cy="279" r="97" />
+        <circle cx="398" cy="210" r="106" />
+      </g>
+    )}
+    <g class="registration" stroke-width="1.75">
+      <path d="M89 104h14m-7-7v14M517 104h14m-7-7v14M89 376h14m-7-7v14M517 376h14m-7-7v14" />
+      <circle cx="310" cy="26" r="3" fill="currentColor" />
+      <circle cx="310" cy="454" r="3" fill="currentColor" />
+    </g>
+  </svg>
+  <div class="mark" set:html={svgMark(id)} />
+</div>

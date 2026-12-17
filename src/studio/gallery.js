@@ -1,178 +1,200 @@
-import { svgMark } from './logos';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = () => (reduced.matches ? 'instant' : 'smooth');
+const chapters = Array.from(document.querySelectorAll('.chapter'));
+const navLinks = document.querySelectorAll('nav a');
+const galleries = new Map();
+let visibleChapter = chapters[0];
 
-const $ = (selector) => document.querySelector(selector);
-const all = (selector) => [...document.querySelectorAll(selector)];
-const entries = all('.intro'),
-  details = all('article'),
-  thumbs = all('.thumb');
-const ids = entries.map((el) => el.dataset.mark);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const wash = $('.wash'),
-  rail = $('.rail'),
-  stage = $('.stage'),
-  canvas = $('canvas');
-let studio,
-  index = 0;
-const wrap = (n) => (n + entries.length) % entries.length;
-const behavior = () => (reduce.matches ? 'instant' : 'smooth');
+// Each horizontal scroll container retains its own position during normal page scrolling.
+function setupGallery(section) {
+  const track = section.querySelector('.track');
+  const slides = Array.from(track.children);
+  const choices = section.querySelectorAll('.choice');
+  const prev = section.querySelector('.prev');
+  const next = section.querySelector('.next');
+  let current = -1;
+  let lastSettled = 0;
+  let pending = null;
+  let dragging = null;
 
-function updateTone(el, animate) {
-  const bg = document.createElement('div');
-  el.dataset.palette.split(' ').forEach((color, i) => {
-    const key = ['--light', '--mid', '--tint', '--accent'][i];
-    bg.style.setProperty(key, color);
-    if (i === 3) document.documentElement.style.setProperty(key, color);
-  });
-  const old = [...wash.children];
-  wash.appendChild(bg);
-  if (animate && !reduce.matches) {
-    bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 660, easing: 'ease-in-out' }).onfinish =
-      () => old.forEach((n) => n.remove());
-  } else old.forEach((n) => n.remove());
-}
-
-function centreTab(smooth = true) {
-  const tab = thumbs[index];
-  rail.scrollTo({
-    left: tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2,
-    behavior: smooth ? behavior() : 'instant',
-  });
-}
-
-function display(n, sign, animate = true) {
-  index = wrap(n);
-  const el = entries[index],
-    id = ids[index];
-  entries.forEach((item, i) => {
-    item.hidden = details[i].hidden = i !== index;
-    if (i === index) thumbs[i].setAttribute('aria-current', 'true');
-    else thumbs[i].removeAttribute('aria-current');
-  });
-  all('nav a').forEach((item) => {
-    if (item.dataset.group === el.dataset.category) item.setAttribute('aria-current', 'page');
-    else item.removeAttribute('aria-current');
-  });
-  $('.expand span').textContent = details[index].dataset.more;
-  $('footer .next span').textContent = thumbs[wrap(index + 1)].title;
-  updateTone(el, animate);
-  centreTab(animate);
-  if (studio) studio.select(id, sign);
-  else $('.still').innerHTML = svgMark(id);
-  if (animate && !reduce.matches) {
-    [...el.children].forEach((part, i) =>
-      part.animate(
-        [
-          { opacity: 0, transform: 'translateX(' + sign * 28 + 'px)' },
-          { opacity: 1, transform: 'translateX(0)' },
-        ],
-        { duration: 480, delay: i * 38, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)' },
-      ),
-    );
-    $('.shade').animate([{ opacity: 1 }, { opacity: 0.3 }, { opacity: 1 }], { duration: 820 });
+  function show(index) {
+    if (index === current) return;
+    current = index;
+    const item = slides[index];
+    const tokens = ['--light', '--mid', '--tint', '--accent'];
+    item.dataset.palette.split(' ').forEach((value, k) => section.style.setProperty(tokens[k], value));
+    slides.forEach((s, i) => {
+      s.classList.toggle('selected', i === index);
+      if (i !== index) {
+        const trigger = s.querySelector('.expand');
+        if (trigger) collapse(trigger);
+      }
+      s.inert = i !== index;
+    });
+    choices.forEach((a, i) => {
+      if (i === index) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   }
-}
-
-function go(n, sign = Math.sign(n - index) || 1) {
-  if (wrap(n) !== index) {
-    display(n, sign);
-    history.replaceState(null, '', '#' + ids[index]);
+  show(0);
+  if (slides.length === 1) return;
+  const message = document.createElement('span');
+  message.className = 'sr-only';
+  message.setAttribute('role', 'status');
+  section.appendChild(message);
+  function settle() {
+    if (dragging) return;
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i < 0 || i >= slides.length) return;
+    const changed = lastSettled !== i || pending !== null;
+    lastSettled = i;
+    pending = null;
+    show(i);
+    if (changed) {
+      message.textContent =
+        slides[i].getAttribute('aria-label') + ', ' + (i + 1) + ' of ' + slides.length;
+      if (visibleChapter === section && location.hash !== '#' + slides[i].id)
+        history.replaceState(null, '', '#' + slides[i].id);
+    }
   }
-  if (scrollY > 5) scrollTo({ top: 0, behavior: behavior() });
-}
-function fromHash() {
-  const n = ids.indexOf(location.hash.slice(1));
-  if (n >= 0 && n !== index) go(n);
-}
-display(Math.max(ids.indexOf(location.hash.slice(1)), 0), 1, false);
-addEventListener('hashchange', fromHash);
-addEventListener('resize', () => centreTab(false));
-document.fonts.ready.then(() => centreTab(false));
-all('nav a,.thumb,.brand').forEach((a) =>
-  a.addEventListener('click', (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    go(ids.indexOf(a.hash.slice(1)));
-  }),
-);
-$('.previous').onclick = () => go(index - 1);
-all('.next').forEach(
-  (button) =>
-    (button.onclick = () => {
-      go(index + 1);
-      if (button.closest('footer')) $('.expand').focus({ preventScroll: true });
+  let endTimer;
+  track.addEventListener(
+    'scroll',
+    () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      if (pending === null && slides[index]) show(index);
+      clearTimeout(endTimer);
+      endTimer = setTimeout(settle, 110);
+    },
+    { passive: true },
+  );
+  function choose(n, instant = false) {
+    const i = (n + slides.length) % slides.length;
+    pending = i;
+    const left = Math.round(track.getBoundingClientRect().width * i);
+    // Skip intervening slides when jumping across the list.
+    const jump = instant || Math.abs(i - current) > 1;
+    if (jump || left === track.scrollLeft) {
+      track.scrollTo({ left, behavior: 'instant' });
+      settle();
+    } else {
+      show(i);
+      track.scrollTo({ left, behavior: motion() });
+    }
+  }
+  const step = (amount) => choose((pending ?? current) + amount);
+  galleries.set(section, {
+    step,
+    selectHash(hash) {
+      const i = slides.findIndex((s) => s.id === hash);
+      if (i >= 0) choose(i, true);
+    },
+  });
+  choices.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      choose(i);
     }),
-);
-$('.expand').onclick = (e) => {
-  e.preventDefault();
-  $('#details').focus({ preventScroll: true });
-  $('#details').scrollIntoView({ behavior: behavior() });
-};
-$('.back').onclick = () => {
-  $('.expand').focus({ preventScroll: true });
-  scrollTo({ top: 0, behavior: behavior() });
-};
-addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    e.preventDefault();
-    go(index + (e.key === 'ArrowRight' ? 1 : -1));
-    if (document.activeElement.closest('.thumb')) thumbs[index].focus({ preventScroll: true });
-  }
-  if (e.key === 'Escape' && scrollY > 0) $('.back').click();
-});
+  );
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
 
-let start;
-stage.addEventListener('pointerdown', (e) => {
-  if (e.target.closest('a,button') || e.button !== 0 || !e.isPrimary) return;
-  start = { x: e.clientX, y: e.clientY };
-  stage.setPointerCapture(e.pointerId);
-});
-stage.addEventListener('pointermove', (e) => {
-  if (start) {
-    const dx = e.clientX - start.x,
-      dy = e.clientY - start.y;
-    if (Math.abs(dx) > Math.abs(dy)) studio?.pull((dx / stage.clientWidth) * 0.53);
-  } else if (e.pointerType === 'mouse') {
-    const box = stage.getBoundingClientRect();
-    studio?.move(((e.clientX - box.x) / box.width) * 2 - 1, ((e.clientY - box.y) / box.height) * 2 - 1);
-  }
-});
-stage.addEventListener('pointerleave', () => studio?.move(0, 0));
-stage.addEventListener('pointerup', (e) => {
-  if (!start) return;
-  const dx = e.clientX - start.x,
-    dy = e.clientY - start.y;
-  if (Math.abs(dx) > Math.abs(dy) * 1.25 && Math.abs(dx) > Math.min(70, stage.clientWidth * 0.14))
-    go(index - Math.sign(dx));
-  start = null;
-  studio?.pull(0);
-});
-stage.addEventListener('pointercancel', () => {
-  start = null;
-  studio?.pull(0);
-});
-let lastWheel = -Infinity;
-stage.addEventListener(
-  'wheel',
-  (e) => {
-    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.6 || Math.abs(e.deltaX) < 6 || e.ctrlKey) return;
-    e.preventDefault();
-    if (e.timeStamp - lastWheel > 360) go(index + Math.sign(e.deltaX));
-    lastWheel = e.timeStamp;
-  },
-  { passive: false },
-);
-
-canvas.addEventListener('webglcontextlost', () => {
-  studio = null;
-  $('.still').innerHTML = svgMark(ids[index]);
-  $('.still').hidden = false;
-});
-import('./scene.js')
-  .then(({ startStudio }) => {
-    studio = startStudio(canvas, ids[index], reduce);
-    $('.still').hidden = true;
-  })
-  .catch(() => {
-    $('.still').hidden = false;
+  // Touch and trackpad gestures use native scroll snapping. Only emulate a drag for a mouse.
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !e.target.closest('.art')) return;
+    dragging = { x: e.clientX, left: track.scrollLeft, index: current };
+    track.setPointerCapture(e.pointerId);
+    track.classList.add('dragging');
   });
+  track.addEventListener('pointermove', (e) => {
+    if (dragging) track.scrollLeft = dragging.left + dragging.x - e.clientX;
+  });
+  function release(e) {
+    if (!dragging) return;
+    const dx = e.clientX - dragging.x;
+    const move = Math.abs(dx) > Math.min(58, track.clientWidth * 0.14) ? -Math.sign(dx) : 0;
+    const dest = dragging.index + move;
+    dragging = null;
+    track.classList.remove('dragging');
+    choose(Math.max(0, Math.min(slides.length - 1, dest)));
+  }
+  track.addEventListener('pointerup', release);
+  track.addEventListener('pointercancel', release);
+}
+
+function panelFor(button) {
+  return document.getElementById(button.getAttribute('aria-controls'));
+}
+function collapse(button) {
+  button.setAttribute('aria-expanded', 'false');
+  panelFor(button).hidden = true;
+}
+for (const button of document.querySelectorAll('.expand')) {
+  const panel = panelFor(button);
+  const close = () => {
+    collapse(button);
+    button.focus({ preventScroll: true });
+    button.closest('.chapter').scrollIntoView({ behavior: motion() });
+  };
+  button.addEventListener('click', () => {
+    if (!panel.hidden) {
+      close();
+      return;
+    }
+    panel.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    panel.tabIndex = -1;
+    panel.focus({ preventScroll: true });
+    if (!reduced.matches)
+      panel.animate(
+        [
+          { opacity: 0, transform: 'translateY(-12px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 380, easing: 'ease-out' },
+      );
+    panel.scrollIntoView({ behavior: motion(), block: 'nearest' });
+  });
+  panel.querySelector('.close').addEventListener('click', close);
+  panel.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+}
+chapters.forEach(setupGallery);
+function updateChapter() {
+  const active =
+    chapters.filter((c) => c.getBoundingClientRect().top <= innerHeight * 0.42).pop() || chapters[0];
+  visibleChapter = active;
+  navLinks.forEach((link) => {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+// Start drawing a mark as its slide enters from either direction.
+const onScreen = new IntersectionObserver((entries) => {
+  for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting);
+});
+document.querySelectorAll('.slide').forEach((slide) => onScreen.observe(slide));
+updateChapter();
+addEventListener('scroll', updateChapter, { passive: true });
+addEventListener('resize', updateChapter);
+function openHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.classList.contains('slide')) return;
+  const section = target.closest('.chapter');
+  galleries.get(section)?.selectHash(target.id);
+  section.scrollIntoView({ behavior: 'instant' });
+}
+openHash();
+addEventListener('hashchange', openHash);
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(e.key))
+    return;
+  const gallery = galleries.get(visibleChapter);
+  if (!gallery) return;
+  e.preventDefault();
+  if (visibleChapter.querySelector('.track').contains(document.activeElement))
+    visibleChapter.querySelector('.next').focus({ preventScroll: true });
+  gallery.step(e.key === 'ArrowRight' ? 1 : -1);
+});
