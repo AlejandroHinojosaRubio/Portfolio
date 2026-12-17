@@ -199,7 +199,7 @@ nav a[aria-current]:after {
   gap: 1em;
 }
 .contact .arrow,
-.links svg,
+.links a:not([href^="#"]) svg,
 footer a:first-child svg {
   width: 1.2em;
   height: 1.2em;

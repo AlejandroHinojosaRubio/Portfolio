@@ -111,18 +111,6 @@
     "en": "View studies",
     "es": "Ver formación"
   },
-  "projects.gallery.previousButton": {
-    "en": "Previous item in Projects",
-    "es": "Proyecto anterior"
-  },
-  "projects.gallery.nextButton": {
-    "en": "Next item in Projects",
-    "es": "Siguiente proyecto"
-  },
-  "projects.gallery.detailsButton": {
-    "en": "Explore project",
-    "es": "Ver proyecto"
-  },
   "profile.hero.profession": {
     "en": "Software Engineer",
     "es": "Ingeniero de software"
@@ -133,7 +121,7 @@
   },
   "profile.hero.description": {
     "en": "I build software for payments, memberships and bookings. Before I traced requests across services, I traced cables at a TV station.",
-    "es": "Desarrollo software para pagos, suscripciones y reservas. Antes de seguir el rastro de una petición entre servicios, seguía cables en una cadena de televisión."
+    "es": "Creo software para pagos, programas de fidelización y reservas. Antes de seguir el rastro de una petición entre servicios, seguía cables en una cadena de televisión."
   },
   "profile.summary.detailsButton": {
     "en": "About me",
@@ -144,28 +132,28 @@
     "es": "De las redes a los sistemas distribuidos"
   },
   "profile.details.beginnings.title": {
-    "en": "How I started",
-    "es": "Mis primeros pasos"
+    "en": "Finding the fault",
+    "es": "El origen de una avería"
   },
   "profile.details.beginnings.body": {
-    "en": "I studied hardware and networks at Sant Josep Obrer. I started out installing routers, then moved into IT support at IB3. Helping a reporter edit a video could mean fixing anything from a faulty cable to the editing software.",
-    "es": "Estudié hardware y redes en Sant Josep Obrer. Empecé instalando routers y después pasé al equipo de soporte técnico de IB3. Para que un reportero pudiera editar un vídeo, a veces tenía que cambiar un cable y otras, resolver un fallo del programa de edición."
+    "en": "I started out installing routers and IP phones. Later, at IB3, a reporter who couldn’t edit a story might have a loose cable, a permissions problem or a fault in the editing software. My job was to find out which.",
+    "es": "Empecé instalando routers y teléfonos IP. Después, en IB3, cuando un periodista no podía editar un reportaje, el problema podía estar en un cable, en los permisos o en el programa de edición. Mi trabajo era dar con la causa."
   },
   "profile.details.software.title": {
     "en": "Why I chose software",
     "es": "Por qué elegí el desarrollo de software"
   },
   "profile.details.software.body": {
-    "en": "My first PHP class got me hooked. I spent my free time teaching myself JavaScript, React and Express. In 2021 I landed my first full-stack job at EISI SOFT.",
-    "es": "La primera clase de PHP me enganchó. En mi tiempo libre aprendí JavaScript, React y Express por mi cuenta. En 2021 conseguí mi primer trabajo como desarrollador full-stack en EISI SOFT."
+    "en": "My first PHP class at Sant Josep Obrer got me hooked. I taught myself JavaScript, React and Express in my spare time. In 2021, EISI SOFT hired me for my first full-stack role.",
+    "es": "La primera clase de PHP en Sant Josep Obrer me enganchó. En mi tiempo libre aprendí JavaScript, React y Express por mi cuenta. En 2021, EISI SOFT me dio mi primera oportunidad como desarrollador full-stack."
   },
   "profile.details.distributedSystems.title": {
-    "en": "What still fascinates me",
-    "es": "Lo que aún me fascina"
+    "en": "Following a request",
+    "es": "Seguir el rastro de una petición"
   },
   "profile.details.distributedSystems.body": {
-    "en": "I fell in love with distributed systems at RBI. One tap in a loyalty app could send a request through several services to a partner’s API. I wanted to understand every step. Today I work on payments and coaching tools at Harbiz.",
-    "es": "En RBI me enamoré de los sistemas distribuidos. Con un solo toque en una aplicación de fidelización, una petición podía atravesar varios servicios hasta llegar a la API de un socio. Quería entender cada paso. Hoy trabajo en pagos y herramientas para entrenadores en Harbiz."
+    "en": "At RBI, I used the same approach I’d learnt at IB3. This time I was tracing a request to link a loyalty card, from the app through GraphQL to a partner’s API. That’s where I fell in love with distributed systems.",
+    "es": "En RBI apliqué lo que había aprendido en IB3. Esta vez seguía el recorrido de una petición para vincular una tarjeta de fidelización, desde la aplicación hasta la API de un socio, pasando por GraphQL. Ahí nació mi pasión por los sistemas distribuidos."
   },
   "profile.details.links.github": {
     "en": "GitHub",
@@ -192,36 +180,36 @@
     "es": "Desarrollador full-stack"
   },
   "experience.harbiz.slide.description": {
-    "en": "I work with React and Express on a coaching platform used by tens of thousands of people in Spain and Latin America.",
-    "es": "Trabajo con React y Express en una plataforma para entrenadores que utilizan decenas de miles de personas en España y Latinoamérica."
+    "en": "I build Stripe payment and subscription flows for a coaching platform used by tens of thousands of people in Spain and Latin America.",
+    "es": "Desarrollo los flujos de pago y suscripción con Stripe para una plataforma de entrenamiento que usan decenas de miles de personas en España y Latinoamérica."
   },
   "experience.harbiz.details.heading": {
-    "en": "Building tools for coaches",
-    "es": "Herramientas para entrenadores"
+    "en": "From checkout to personalised coaching",
+    "es": "Del pago a los planes personalizados"
   },
   "experience.harbiz.details.payments.title": {
-    "en": "Subscriptions and payments",
-    "es": "Suscripciones y pagos"
+    "en": "Which payment methods to show",
+    "es": "Qué métodos de pago mostrar"
   },
   "experience.harbiz.details.payments.body": {
-    "en": "After RBI, I joined a smaller platform where I work on both sides of the checkout. I implement Stripe subscription flows and the rules that determine which payment methods each client sees.",
-    "es": "Después de RBI me incorporé a una plataforma más pequeña. Aquí trabajo tanto en la interfaz de pago como en el backend. Implemento suscripciones con Stripe y las reglas que determinan qué métodos de pago ve cada cliente."
+    "en": "I implement the rules that decide which payment methods a customer can use at checkout. I also work on shared configuration so different parts of the platform can use the same rules.",
+    "es": "Implemento las reglas que determinan qué métodos de pago puede usar cada cliente. También trabajo en la configuración compartida que permite aplicar las mismas reglas en distintas partes de la plataforma."
   },
   "experience.harbiz.details.coaching.title": {
-    "en": "Personalised coaching",
-    "es": "Entrenamiento personalizado"
+    "en": "AI-assisted coaching plans",
+    "es": "Planes personalizados con IA"
   },
   "experience.harbiz.details.coaching.body": {
-    "en": "I’ve worked with Google ADK on tools that generate training and nutrition plans. I also designed and prototyped an AI agent service that streams results to the interface using the Vercel AI SDK and server-sent events.",
-    "es": "He trabajado con Google ADK en herramientas que generan planes de entrenamiento y nutrición. También diseñé y prototipé un servicio de agentes de IA que envía los resultados a la interfaz a medida que se generan, con Vercel AI SDK y eventos enviados por el servidor (SSE)."
+    "en": "I’ve built features that generate training and nutrition plans with Google ADK. I also prototyped a service that uses the Vercel AI SDK and server-sent events to show results as an AI agent generates them.",
+    "es": "He desarrollado funciones para generar planes de entrenamiento y nutrición con Google ADK. También creé un prototipo de servicio que usa Vercel AI SDK y eventos enviados por el servidor (SSE) para mostrar resultados a medida que los genera un agente de IA."
   },
   "experience.harbiz.details.migration.title": {
-    "en": "Updating a live platform",
-    "es": "Actualizar una plataforma en producción"
+    "en": "Migrating a live product",
+    "es": "Migrar un producto en producción"
   },
   "experience.harbiz.details.migration.body": {
-    "en": "I help migrate Meteor and Blaze interfaces to React. Our TypeScript monorepo also includes React Native and Node.js services. I build test harnesses and internal tools to catch regressions across the platform.",
-    "es": "Participo en la migración de interfaces de Meteor y Blaze a React. Nuestro monorepositorio de TypeScript también incluye React Native y servicios de Node.js. Desarrollo entornos de prueba y herramientas internas para detectar regresiones en la plataforma."
+    "en": "I help move Meteor and Blaze interfaces to React and TypeScript. I build test harnesses and internal tools to catch regressions across our Node.js services, web app and shared packages.",
+    "es": "Participo en la migración de interfaces de Meteor y Blaze a React y TypeScript. Desarrollo herramientas internas y entornos de prueba para detectar regresiones en los servicios de Node.js, la web y los paquetes compartidos."
   },
   "experience.rbi.galleryLabel": {
     "en": "RBI",
@@ -236,36 +224,36 @@
     "es": "Ingeniero de software I → II"
   },
   "experience.rbi.slide.description": {
-    "en": "My biggest leap was going from a PHP application to a global, event-driven platform on AWS serving millions of customers.",
-    "es": "Mi mayor salto fue pasar de una aplicación en PHP a una plataforma global en AWS, con una arquitectura orientada a eventos y millones de clientes."
+    "en": "I integrated Blue Light Card into Burger King UK’s loyalty programme on an event-driven AWS platform serving millions of customers. I was promoted to Software Engineer II after 15 months.",
+    "es": "Integré Blue Light Card en el programa de fidelización de Burger King en Reino Unido, en una plataforma de AWS orientada a eventos con millones de clientes. Ascendí a ingeniero de software II a los 15 meses."
   },
   "experience.rbi.details.heading": {
-    "en": "My first distributed system at scale",
-    "es": "Mi primer sistema distribuido a gran escala"
+    "en": "How a loyalty discount works across services",
+    "es": "Cómo se aplica un descuento entre varios servicios"
   },
   "experience.rbi.details.loyalty.title": {
-    "en": "One membership, several services",
-    "es": "Una cuenta de fidelización, varios servicios"
+    "en": "A common interface for partners",
+    "es": "Una interfaz común para los socios"
   },
   "experience.rbi.details.loyalty.body": {
-    "en": "I integrated Blue Light Card into Burger King UK’s loyalty programme so members could unlock discounts. Behind the GraphQL gateway, we used Strategy and Factory patterns in NestJS so we could add partners without rewriting the core service.",
-    "es": "Integré Blue Light Card en el programa de fidelización de Burger King en Reino Unido para que sus miembros pudieran acceder a descuentos. Detrás de la puerta de enlace de GraphQL, usamos los patrones Strategy y Factory en NestJS para incorporar nuevos socios sin reescribir el servicio principal."
+    "en": "Customers could link their Blue Light Card to their Burger King account to get discounts. In our NestJS service, we used Strategy and Factory to isolate each partner’s validation rules and keep the same operations for linking and unlinking memberships.",
+    "es": "Los clientes podían vincular su Blue Light Card a su cuenta de Burger King para acceder a descuentos. En el servicio de NestJS usamos los patrones Strategy y Factory para aislar las reglas de validación de cada socio y mantener las mismas operaciones de vinculación y desvinculación."
   },
   "experience.rbi.details.tracing.title": {
-    "en": "Where a request can fail",
-    "es": "Dónde puede fallar una petición"
+    "en": "Tracing production incidents",
+    "es": "Diagnóstico de incidencias en producción"
   },
   "experience.rbi.details.tracing.body": {
-    "en": "When a request failed, I used logs and real-time monitoring to trace it across services with other teams and external partners. My time at IB3 had taught me to check what each system actually received from the one before it.",
-    "es": "Cuando fallaba una petición, seguía su recorrido entre servicios con registros y monitorización en tiempo real, junto con otros equipos y socios externos. En IB3 había aprendido a comprobar qué recibía realmente cada sistema del anterior."
+    "en": "I helped define how the app, GraphQL gateway, backend services, DynamoDB and external APIs exchanged data. During incidents, I used logs and real-time monitoring to find where a request failed and worked with the teams involved to fix it.",
+    "es": "Ayudé a definir cómo intercambiaban datos la aplicación, la puerta de enlace de GraphQL, los servicios de backend, DynamoDB y las API externas. Ante una incidencia, usaba registros y monitorización en tiempo real para localizar el fallo y resolverlo con los equipos implicados."
   },
   "experience.rbi.details.promotion.title": {
-    "en": "Taking on more responsibility",
-    "es": "Nuevas responsabilidades"
+    "en": "A QR wallet for Burger King kiosks",
+    "es": "Una cartera digital para los quioscos de Burger King"
   },
   "experience.rbi.details.promotion.body": {
-    "en": "I earned a promotion to Software Engineer II in December 2023. The next year our three-person team won RBI’s internal hackathon with a QR wallet prototype that made redeeming loyalty points easier at self-service kiosks.",
-    "es": "En diciembre de 2023 ascendí a ingeniero de software II. Al año siguiente, los tres integrantes de mi equipo ganamos el hackathon interno de RBI con un prototipo de cartera digital con códigos QR que facilitaba el canje de puntos en los quioscos de autoservicio."
+    "en": "I was promoted in December 2023. The next year, our team of three won RBI’s internal hackathon with a mobile wallet prototype. Customers could scan a dynamic QR code at a Burger King kiosk to identify themselves and redeem points.",
+    "es": "Ascendí en diciembre de 2023. Al año siguiente, nuestro equipo de tres personas ganó el hackathon interno de RBI con un prototipo de cartera digital. Los clientes podían identificarse en los quioscos de Burger King y canjear puntos con un código QR dinámico."
   },
   "experience.eisi.galleryLabel": {
     "en": "EISI SOFT",
@@ -280,20 +268,20 @@
     "es": "Desarrollador full-stack júnior"
   },
   "experience.eisi.slide.description": {
-    "en": "This was my first job writing software. I fixed bugs and built new features in an existing PHP application.",
-    "es": "Fue mi primer trabajo como desarrollador. Corregía errores y añadía funcionalidades a una aplicación en PHP que ya estaba en uso."
+    "en": "In my first full-stack role, I fixed bugs and added features to a live PHP application, from the jQuery interface to the CodeIgniter backend.",
+    "es": "En mi primer puesto como desarrollador full-stack, corregí errores y añadí funciones a una aplicación PHP en producción, desde la interfaz con jQuery hasta el backend con CodeIgniter."
   },
   "experience.eisi.details.heading": {
     "en": "My first production code",
     "es": "Mi primer código en producción"
   },
   "experience.eisi.details.application.title": {
-    "en": "Learning an existing application",
-    "es": "Conocer una aplicación existente"
+    "en": "From a click to a query",
+    "es": "Del clic a la consulta"
   },
   "experience.eisi.details.application.body": {
-    "en": "I’d learnt PHP at school and JavaScript on my own. At EISI SOFT I put them together, working with jQuery in the browser, CodeIgniter on the server and MariaDB for storage.",
-    "es": "Había aprendido PHP en clase y JavaScript por mi cuenta. En EISI SOFT los combiné por primera vez en el trabajo, con jQuery en el navegador, CodeIgniter en el servidor y MariaDB como base de datos."
+    "en": "I’d learnt PHP at school and JavaScript on my own. At EISI SOFT I learnt to follow a change through an existing application, from a browser event to the server code and the data stored in MariaDB.",
+    "es": "Había aprendido PHP en clase y JavaScript por mi cuenta. En EISI SOFT aprendí a seguir un cambio a través de una aplicación existente, desde un evento del navegador hasta el código del servidor y los datos guardados en MariaDB."
   },
   "experience.eisi.details.teamwork.title": {
     "en": "Working on a shared codebase",
@@ -324,8 +312,8 @@
     "es": "Instalador de telecomunicaciones y administrador de sistemas"
   },
   "experience.networks.slide.description": {
-    "en": "I started out installing network equipment. A few years later, I supported the tools reporters at IB3 used to get their stories on air.",
-    "es": "Empecé instalando equipos de red. Unos años después daba soporte a las herramientas que usaban los periodistas de IB3 para emitir sus reportajes."
+    "en": "I installed IP phones and configured routers. At IB3, I troubleshot the network and the software journalists used to get their stories on air.",
+    "es": "Instalé teléfonos IP y configuré routers. En IB3 resolvía incidencias de red y del software que usaban los periodistas para emitir sus reportajes."
   },
   "experience.networks.details.heading": {
     "en": "From IP phones to broadcast IT",
@@ -344,8 +332,8 @@
     "es": "Grupo Mediapro en IB3"
   },
   "experience.networks.details.broadcast.body": {
-    "en": "In August and September 2021, I worked as a systems administrator at IB3, the Balearic Islands’ public broadcaster. I supported the software reporters used to import and edit video footage.",
-    "es": "En agosto y septiembre de 2021 trabajé como administrador de sistemas en IB3, la radiotelevisión pública de las Islas Baleares. Daba soporte a los programas que utilizaban los periodistas para importar y editar vídeos."
+    "en": "In August and September 2021, I worked as a systems administrator at IB3, the Balearic Islands’ public broadcaster. I supported Dalet, the software journalists used to ingest and edit video.",
+    "es": "En agosto y septiembre de 2021 trabajé como administrador de sistemas en IB3, la radiotelevisión pública de las Islas Baleares. Daba soporte a Dalet, el programa que usaban los periodistas para importar y editar vídeo."
   },
   "experience.networks.details.troubleshooting.title": {
     "en": "Tracing a fault",
@@ -368,28 +356,28 @@
     "es": "Grado en Ingeniería Informática"
   },
   "education.uoc.slide.description": {
-    "en": "I’m studying Computer Engineering alongside my job. The questions I ran into at RBI now shape what I want to research.",
-    "es": "Compagino el grado en Ingeniería Informática con mi trabajo. Las preguntas que me surgieron en RBI orientan lo que quiero investigar."
+    "en": "I’m studying Computer Engineering alongside my job. My work at RBI gave me an idea for a final project on how distributed services recover from failures.",
+    "es": "Compagino el grado en Ingeniería Informática con mi trabajo. De mi etapa en RBI nació una idea para el TFG sobre cómo se recuperan los servicios distribuidos tras un fallo."
   },
   "education.uoc.details.heading": {
-    "en": "How do services recover?",
-    "es": "¿Cómo se recuperan los servicios tras un fallo?"
+    "en": "Recovery in distributed systems",
+    "es": "Recuperación ante fallos en sistemas distribuidos"
   },
   "education.uoc.details.distributedSystems.title": {
-    "en": "Distributed systems",
-    "es": "Sistemas distribuidos"
+    "en": "A missed update",
+    "es": "Una actualización que no llega"
   },
   "education.uoc.details.distributedSystems.body": {
-    "en": "What happens if one service finishes its work but the next never receives the update? I’m interested in how services coordinate, keep their data consistent and recover after failures.",
-    "es": "¿Qué ocurre si un servicio termina su tarea pero el siguiente nunca recibe la actualización? Me interesa cómo se coordinan los servicios, mantienen la coherencia de los datos y se recuperan de los fallos."
+    "en": "One service finishes its work, but the next never receives the update. A customer may see a confirmation while another part of the system still shows the request as pending. That gap is the problem I want to study.",
+    "es": "Un servicio termina su tarea, pero el siguiente nunca recibe la actualización. El cliente puede ver una confirmación mientras otra parte del sistema aún muestra la solicitud como pendiente. Esa discrepancia es el problema que quiero estudiar."
   },
   "education.uoc.details.thesis.title": {
     "en": "A possible thesis direction",
     "es": "Una posible línea para el TFG"
   },
   "education.uoc.details.thesis.body": {
-    "en": "I’d like to compare centralised and decentralised coordination in event-processing systems. I’d run the same workloads and introduce the same failures to see how each design affects performance and recovery.",
-    "es": "Me gustaría comparar la coordinación centralizada y la descentralizada en sistemas de procesamiento de eventos. Probaría ambos diseños con las mismas cargas de trabajo y los mismos fallos para medir cómo afectan al rendimiento y a la recuperación."
+    "en": "For my final project, I’m considering an experiment comparing centralised and decentralised coordination. The idea is to give both systems the same event stream, introduce the same faults and measure how long each takes to recover.",
+    "es": "Para el TFG estoy valorando un experimento que compare la coordinación centralizada y la descentralizada. La idea es someter ambos sistemas al mismo flujo de eventos, introducir los mismos fallos y medir cuánto tarda cada uno en recuperarse."
   },
   "education.uoc.details.courses.title": {
     "en": "Alongside my degree",
@@ -412,8 +400,8 @@
     "es": "Administración de sistemas y redes"
   },
   "education.sjo.slide.description": {
-    "en": "Two vocational qualifications took me from computer hardware and subnet masks to managing servers and writing my first lines of PHP.",
-    "es": "En dos ciclos de FP pasé de estudiar los componentes de un ordenador y las máscaras de subred a gestionar servidores y escribir mis primeras líneas de PHP."
+    "en": "Across two vocational courses, I learnt to configure networks, administer servers and write PHP. I also worked on a Microsoft Azure project with a design school.",
+    "es": "En dos ciclos de FP aprendí a configurar redes, administrar servidores y programar en PHP. También participé en un proyecto de Microsoft Azure con una escuela de diseño."
   },
   "education.sjo.details.heading": {
     "en": "From subnet masks to PHP",
@@ -440,8 +428,60 @@
     "es": "Descubrir la programación"
   },
   "education.sjo.details.programming.body": {
-    "en": "I learnt PHP during my second qualification and worked on a Microsoft Azure project with a design school. By the time I finished, I was spending my free time learning JavaScript.",
-    "es": "En el grado superior aprendí PHP y participé en un proyecto de Microsoft Azure con una escuela de diseño. Cuando terminé el ciclo, ya dedicaba mi tiempo libre a aprender JavaScript."
+    "en": "Writing scripts to manage systems led me to programming. During my second course I learnt PHP, worked with a design school on Azure and started learning JavaScript in my spare time.",
+    "es": "Empecé a programar escribiendo scripts para administrar sistemas. En el grado superior aprendí PHP, trabajé con una escuela de diseño en Azure y empecé a estudiar JavaScript en mi tiempo libre."
+  },
+  "projects.gallery.previousButton": {
+    "en": "Previous item in Projects",
+    "es": "Proyecto anterior"
+  },
+  "projects.gallery.nextButton": {
+    "en": "Next item in Projects",
+    "es": "Siguiente proyecto"
+  },
+  "projects.gallery.detailsButton": {
+    "en": "Explore project",
+    "es": "Ver proyecto"
+  },
+  "projects.trackmania.galleryLabel": {
+    "en": "Trackmania",
+    "es": "Trackmania"
+  },
+  "projects.trackmania.slide.period": {
+    "en": "Working prototype · Mar 2025",
+    "es": "Prototipo funcional · Mar 2025"
+  },
+  "projects.trackmania.slide.role": {
+    "en": "Real-time vessel tracking",
+    "es": "Seguimiento de barcos en tiempo real"
+  },
+  "projects.trackmania.slide.description": {
+    "en": "I built a prototype in Go that uses Kafka to stream position reports. The demo shows how each vessel moves as new reports come in.",
+    "es": "Creé un prototipo en Go que usa Kafka para transmitir las posiciones de los barcos. En la demo se ve cómo cambia su ubicación a medida que llegan nuevos datos."
+  },
+  "projects.trackmania.details.heading": {
+    "en": "From position reports to live vessel tracking",
+    "es": "De los datos de posición al seguimiento en tiempo real"
+  },
+  "projects.trackmania.details.vessels.title": {
+    "en": "Why I used Kafka",
+    "es": "Por qué usé Kafka"
+  },
+  "projects.trackmania.details.vessels.body": {
+    "en": "I chose vessel tracking to learn how to process a continuous stream of events in Go. Each position report is one event. With Kafka, the source can keep publishing positions while consumers process them at their own pace.",
+    "es": "Elegí el seguimiento de embarcaciones para aprender a procesar un flujo continuo de eventos en Go. Cada posición es un evento. Con Kafka, la fuente puede seguir publicando posiciones mientras los consumidores las procesan a su ritmo."
+  },
+  "projects.trackmania.details.research.title": {
+    "en": "When updates arrive out of order",
+    "es": "Cuando las posiciones llegan desordenadas"
+  },
+  "projects.trackmania.details.research.body": {
+    "en": "A position can arrive late. If the 10:00 report arrives just after the 10:01 report, displaying the last message received can make the vessel appear to go backwards. The timestamp on the report tells us which position is newer.",
+    "es": "Una posición puede llegar con retraso. Si el mensaje de las 10:00 llega justo después del de las 10:01, mostrar el último mensaje recibido puede hacer que el barco parezca retroceder. La hora registrada en cada mensaje permite identificar la posición más reciente."
+  },
+  "projects.trackmania.details.links.linkedinDemo": {
+    "en": "Watch the prototype on LinkedIn",
+    "es": "Ver el prototipo en LinkedIn"
   },
   "projects.sitnal.galleryLabel": {
     "en": "Sitnal",
@@ -456,76 +496,40 @@
     "es": "Gestor de reservas"
   },
   "projects.sitnal.slide.description": {
-    "en": "I built Sitnal to help businesses manage reservations. Running it in production has also changed how I develop software with AI agents.",
-    "es": "Creé Sitnal para ayudar a los negocios a gestionar sus reservas. Mantenerlo en producción también ha cambiado mi forma de desarrollar software con agentes de IA."
+    "en": "I built the booking system that S’Embat Boats uses to manage reservations for its fleet. I also built the website where customers first discover the boats.",
+    "es": "Creé el sistema con el que S’Embat Boats gestiona las reservas de su flota. También desarrollé la web donde los clientes descubren las embarcaciones."
   },
   "projects.sitnal.details.heading": {
-    "en": "Building and running Sitnal",
-    "es": "Crear y mantener Sitnal en producción"
+    "en": "Behind a boat booking at S’Embat",
+    "es": "Cómo se gestiona una reserva en S’Embat"
   },
   "projects.sitnal.details.product.title": {
-    "en": "The product",
-    "es": "El producto"
+    "en": "From enquiry to reservation",
+    "es": "De la consulta a la reserva"
   },
   "projects.sitnal.details.product.body": {
-    "en": "Sitnal is a booking manager used by real businesses. The customer needs a clear confirmation and the business needs an accurate view of its reservations.",
-    "es": "Sitnal es un gestor de reservas que ya utilizan negocios reales. El cliente necesita una confirmación clara y el negocio debe poder consultar en todo momento el estado de sus reservas."
+    "en": "The website helps visitors choose a boat and contact S’Embat. Once an enquiry turns into a reservation, the team uses Sitnal to keep track of which boat is booked and when.",
+    "es": "La web ayuda a los visitantes a elegir un barco y contactar con S’Embat. Cuando una consulta se convierte en reserva, el equipo utiliza Sitnal para saber qué embarcación está reservada y para cuándo."
   },
   "projects.sitnal.details.architecture.title": {
-    "en": "An architecture question",
-    "es": "Una cuestión de arquitectura"
+    "en": "What a confirmation means",
+    "es": "Qué implica confirmar una reserva"
   },
   "projects.sitnal.details.architecture.body": {
-    "en": "Imagine two customers trying to book the last place at once. I’d test the outcome with concurrent requests, then retry the successful one to check for duplicates.",
-    "es": "¿Qué pasa si dos clientes intentan reservar la última plaza a la vez? Para comprobarlo, enviaría peticiones simultáneas y después repetiría la que tuvo éxito para detectar posibles duplicados."
+    "en": "A customer needs to know that a boat is theirs for a particular time. The team needs to know it’s no longer available. Those two views of the same booking have to agree even when two customers ask for the same slot.",
+    "es": "El cliente necesita saber que tiene el barco reservado para una franja concreta. El equipo necesita saber que ya no está disponible. Ambas vistas de la reserva deben coincidir incluso cuando dos clientes piden el mismo barco a la misma hora."
   },
   "projects.sitnal.details.agents.title": {
-    "en": "Development with agents",
-    "es": "Desarrollo con agentes"
+    "en": "Working with dedicated AI agents",
+    "es": "Cómo trabajo con agentes de IA"
   },
   "projects.sitnal.details.agents.body": {
-    "en": "Building Sitnal also changed how I work with dedicated AI agents. What context belongs in project files? What should each agent handle? Which decisions should I review myself?",
-    "es": "Al crear Sitnal cambié mi forma de trabajar con agentes de IA especializados. ¿Qué contexto conviene guardar en los archivos del proyecto? ¿De qué debería encargarse cada agente? ¿Qué decisiones tengo que revisar personalmente?"
+    "en": "With Sitnal, I started using dedicated AI agents and keeping project context in files. That changed how I break down a task. I have to be explicit about what the agent needs to know and what I’ll check when I review its work.",
+    "es": "Con Sitnal empecé a utilizar agentes de IA especializados y a guardar el contexto del proyecto en archivos. Eso cambió mi forma de dividir las tareas. Tengo que concretar qué necesita saber cada agente y qué voy a comprobar al revisar su trabajo."
   },
-  "projects.trackmania.galleryLabel": {
-    "en": "Trackmania",
-    "es": "Trackmania"
-  },
-  "projects.trackmania.slide.period": {
-    "en": "Personal experiment",
-    "es": "Experimento personal"
-  },
-  "projects.trackmania.slide.role": {
-    "en": "Real-time vessel tracking",
-    "es": "Seguimiento de embarcaciones en tiempo real"
-  },
-  "projects.trackmania.slide.description": {
-    "en": "I built a learning project with Go and Kafka to explore how streams of position updates become a live view of moving vessels.",
-    "es": "Creé un proyecto con Go y Kafka para entender cómo convertir un flujo de datos de posición en un mapa de embarcaciones en movimiento."
-  },
-  "projects.trackmania.details.heading": {
-    "en": "Learning through event streams",
-    "es": "Aprender con flujos de eventos"
-  },
-  "projects.trackmania.details.vessels.title": {
-    "en": "Why a vessel tracker?",
-    "es": "¿Por qué seguir embarcaciones?"
-  },
-  "projects.trackmania.details.vessels.body": {
-    "en": "A moving vessel creates a continuous sequence of updates. It’s a useful way to explore event-driven architectures and the relationship between producers and consumers.",
-    "es": "Una embarcación en movimiento genera una secuencia continua de actualizaciones. Es un buen caso para explorar las arquitecturas orientadas a eventos y la relación entre productores y consumidores."
-  },
-  "projects.trackmania.details.research.title": {
-    "en": "Questions to investigate",
-    "es": "Preguntas pendientes"
-  },
-  "projects.trackmania.details.research.body": {
-    "en": "What happens when an older position arrives after a newer one? How should a consumer catch up after a failure? Those are the questions I want to explore next.",
-    "es": "¿Qué pasa si una posición antigua llega después de otra más reciente? ¿Cómo se pone al día un consumidor tras un fallo? Son las próximas cuestiones que quiero investigar."
-  },
-  "projects.trackmania.details.links.linkedinDemo": {
-    "en": "Project demo on LinkedIn",
-    "es": "Ver la demo en LinkedIn"
+  "projects.sitnal.details.links.sembat": {
+    "en": "Explore the S’Embat website project",
+    "es": "Ver el proyecto web de S’Embat"
   },
   "projects.sembat.galleryLabel": {
     "en": "S’Embat Boats",
@@ -540,32 +544,36 @@
     "es": "Desarrollo web y SEO"
   },
   "projects.sembat.slide.description": {
-    "en": "I built a website for a boat charter business to help visitors discover the fleet and get in touch.",
-    "es": "Creé una web para una empresa de alquiler de barcos con el objetivo de que los visitantes pudieran conocer la flota y ponerse en contacto con el equipo."
+    "en": "I built and deployed S’Embat’s boat charter website with Astro and TypeScript. Visitors can explore the fleet and contact the team about a boat.",
+    "es": "Desarrollé y publiqué la web de alquiler de barcos de S’Embat con Astro y TypeScript. Los visitantes pueden consultar la flota y preguntar por una embarcación."
   },
   "projects.sembat.details.heading": {
-    "en": "From search to enquiry",
-    "es": "De la búsqueda a la consulta"
+    "en": "The public side of S’Embat Boats",
+    "es": "La web pública de S’Embat Boats"
   },
   "projects.sembat.details.website.title": {
-    "en": "The website",
-    "es": "La web"
+    "en": "The fleet and the contact page",
+    "es": "La flota y el contacto"
   },
   "projects.sembat.details.website.body": {
-    "en": "I built the marketing and contact experience with Astro, TypeScript and Tailwind CSS, deployed on Vercel.",
-    "es": "Desarrollé la web y el sistema de contacto con Astro, TypeScript y Tailwind CSS. La desplegué en Vercel."
+    "en": "I built the fleet presentation and contact page with Astro, TypeScript and Tailwind CSS and deployed the site on Vercel. For the same team, I built Sitnal to manage the reservations that follow an enquiry.",
+    "es": "Creé la presentación de la flota y la página de contacto con Astro, TypeScript y Tailwind CSS. Desplegué la web en Vercel. Para el mismo equipo desarrollé Sitnal, donde gestionan las reservas que surgen de esas consultas."
   },
   "projects.sembat.details.seo.title": {
-    "en": "Measuring discoverability",
-    "es": "Visibilidad en buscadores"
+    "en": "From organic visits to charter enquiries",
+    "es": "De la búsqueda orgánica a la consulta"
   },
   "projects.sembat.details.seo.body": {
-    "en": "For a seasonal business, I’d compare search traffic over matching months and look at enquiries alongside overall visits.",
-    "es": "En un negocio de temporada, compararía el tráfico de búsqueda de los mismos meses de distintos años y analizaría las consultas recibidas junto con el total de visitas."
+    "en": "A summer spike in visits can reflect the charter season. For S’Embat, the useful comparison is between the same months in different years, looking at organic visits alongside enquiries about the fleet.",
+    "es": "Un pico de visitas en verano puede deberse a la temporada de alquiler. En S’Embat conviene comparar los mismos meses de distintos años y contrastar las visitas orgánicas con las consultas sobre la flota."
   },
   "projects.sembat.details.links.website": {
     "en": "Visit S’Embat Boats",
     "es": "Visitar S’Embat Boats"
+  },
+  "projects.sembat.details.links.sitnal": {
+    "en": "See how S’Embat uses Sitnal",
+    "es": "Ver cómo utiliza S’Embat el gestor de reservas"
   },
   "projects.paddle.galleryLabel": {
     "en": "Paddle Sant Elm",
@@ -580,35 +588,35 @@
     "es": "Desarrollo web y SEO"
   },
   "projects.paddle.slide.description": {
-    "en": "A local paddle sports website focused on search visibility and helping visitors plan an activity in Sant Elm.",
-    "es": "Una web de deportes de remo pensada para aparecer en búsquedas locales y ayudar a los visitantes a organizar una actividad en Sant Elm."
+    "en": "I built a website for a paddle sports business in Sant Elm to help people find local activities through search and get in touch from their phones.",
+    "es": "Creé la web de una empresa de deportes de remo en Sant Elm para que quienes buscan actividades en la zona puedan encontrarlas y contactar desde el móvil."
   },
   "projects.paddle.details.heading": {
-    "en": "Finding a local activity",
-    "es": "Encontrar una actividad en la zona"
+    "en": "From a local search to a customer enquiry",
+    "es": "De una búsqueda local al primer contacto"
   },
   "projects.paddle.details.localSearch.title": {
-    "en": "Local discovery",
-    "es": "Búsqueda local"
+    "en": "Search intent and information architecture",
+    "es": "Intención de búsqueda y arquitectura de la información"
   },
   "projects.paddle.details.localSearch.body": {
-    "en": "For someone searching on a phone, the useful questions are practical. What can I do here, where do I go and how do I contact the business?",
-    "es": "Quien busca una actividad desde el móvil suele tener preguntas muy concretas. ¿Qué puedo hacer aquí? ¿Adónde tengo que ir? ¿Cómo contacto con la empresa?"
+    "en": "I organised the site around the three things a visitor needs on a phone. They can see which activities are available, find the business in Sant Elm and contact the team.",
+    "es": "Organicé la web en torno a tres necesidades de quien busca desde el móvil. El visitante puede consultar las actividades disponibles, localizar el negocio en Sant Elm y contactar con el equipo."
   },
   "projects.paddle.details.seo.title": {
-    "en": "What to measure",
-    "es": "Qué medir"
+    "en": "Performance and business metrics",
+    "es": "Rendimiento y métricas de negocio"
   },
   "projects.paddle.details.seo.body": {
-    "en": "I’m interested in the relationship between organic search, visits and seasonality, particularly how local demand changes across the year.",
-    "es": "Me interesa la relación entre las búsquedas orgánicas, las visitas y la estacionalidad, sobre todo cómo cambia la demanda local a lo largo del año."
+    "en": "Search visibility shows whether people can find the business. Visits to activity pages and customer enquiries help distinguish casual browsing from interest in booking. Seasonal demand matters when comparing those figures.",
+    "es": "La visibilidad orgánica indica si la gente encuentra el negocio. Las visitas a las páginas de actividades y las consultas de clientes ayudan a distinguir una visita por curiosidad de la intención de reservar. Para interpretar esas cifras hay que tener en cuenta la temporada."
   },
   "footer.backToTop": {
     "en": "Back to top",
     "es": "Volver arriba"
   },
   "notFound.heading": {
-    "en": "Page Not Found",
+    "en": "Page not found",
     "es": "Página no encontrada"
   },
   "notFound.description": {
@@ -616,7 +624,7 @@
     "es": "La página que buscas no existe o ha cambiado de dirección."
   },
   "notFound.homeLink": {
-    "en": "Back to Home",
+    "en": "Back to home",
     "es": "Volver al inicio"
   }
 }

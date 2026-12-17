@@ -59,13 +59,6 @@ export const slides = [
     sections: ['microcomputing', 'administration', 'programming'],
   },
   {
-    id: 'sitnal',
-    group: 'projects',
-    title: ['Sitnal'],
-    palette: ['#f2faf8', '#dceafc', '#c9f0e2', '#396e8a'],
-    sections: ['product', 'architecture', 'agents'],
-  },
-  {
     id: 'trackmania',
     group: 'projects',
     title: ['Trackmania'],
@@ -79,12 +72,23 @@ export const slides = [
     ],
   },
   {
+    id: 'sitnal',
+    group: 'projects',
+    title: ['Sitnal'],
+    palette: ['#f2faf8', '#dceafc', '#c9f0e2', '#396e8a'],
+    sections: ['product', 'architecture', 'agents'],
+    links: [['sembat', '#details-sembat']],
+  },
+  {
     id: 'sembat',
     group: 'projects',
     title: ['S’Embat', 'Boats'],
     palette: ['#faf9f2', '#e1eef4', '#c7e1ef', '#456d85'],
     sections: ['website', 'seo'],
-    links: [['website', 'https://www.sembatboats.com/en/']],
+    links: [
+      ['website', 'https://www.sembatboats.com/en/'],
+      ['sitnal', '#details-sitnal'],
+    ],
   },
   {
     id: 'paddle',
