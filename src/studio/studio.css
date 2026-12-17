@@ -399,13 +399,45 @@ h1.title {
   color: var(--accent);
   font-weight: 710;
 }
-.jump-link svg {
+.jump-link .arrow {
   width: 1.25em;
+  height: 1.25em;
   transform: rotate(90deg);
 }
-.jump-link:hover {
+.jump-link:hover > span:first-child {
   text-decoration: underline;
   text-underline-offset: 0.3em;
+}
+#rbi .jump-link {
+  gap: 0.38em;
+  white-space: nowrap;
+  font-weight: 780;
+}
+.winner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24em;
+  padding: 0.32em 0.55em;
+  border: 1px solid #e8b655;
+  border-radius: 2em;
+  background: linear-gradient(135deg, #fff8df, #ffe09a);
+  color: #774209;
+  line-height: 1;
+  font-weight: 830;
+}
+.winner svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+@media (max-width: 395px) {
+  #rbi .actions {
+    column-gap: 12px;
+  }
+  #rbi .actions > * {
+    font-size: 12.5px;
+    gap: 0.35em;
+    letter-spacing: -0.015em;
+  }
 }
 .primary {
   background: var(--ink);

@@ -235,6 +235,10 @@
     "en": "Hackathon 2024",
     "es": "Hackathon 2024"
   },
+  "experience.rbi.slide.hackathonLinkLabel": {
+    "en": "Hackathon 2024, first place",
+    "es": "Hackathon 2024, primer puesto"
+  },
   "experience.rbi.details.heading": {
     "en": "How a loyalty discount works across services",
     "es": "Cómo se aplica un descuento entre varios servicios"

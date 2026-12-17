@@ -219,8 +219,34 @@ const arrow =
                           </a>
                         )}
                         {item.id === 'rbi' && (
-                          <a href="#rbi-hackathon" class="jump-link">
+                          <a
+                            href="#rbi-hackathon"
+                            class="jump-link"
+                            {...translatedAttributes({
+                              'aria-label': 'experience.rbi.slide.hackathonLinkLabel',
+                            })}
+                          >
                             <Translation id="experience.rbi.slide.hackathonLink" />
+                            <span class="winner" aria-hidden="true">
+                              1st
+                              <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#985209"
+                                stroke-width="1.45"
+                                stroke-linejoin="round"
+                              >
+                                <path d="M6 5H2q0 7 6 7m10-7h4q0 7-6 7" stroke-width="2" />
+                                <path fill="#f3a528" d="M10.5 13h3v6h-3z" />
+                                <path fill="#ffc542" d="M6 3h12v5c0 3.8-2.7 7-6 7s-6-3.2-6-7Z" />
+                                <path
+                                  d="M8.8 5.5V8q0 1.5 1 2.8"
+                                  stroke="#fff4ba"
+                                  stroke-linecap="round"
+                                />
+                                <path fill="#c77812" d="M8 18.5h8l1 3H7Z" />
+                              </svg>
+                            </span>
                             <Fragment set:html={arrow} />
                           </a>
                         )}

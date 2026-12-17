@@ -193,7 +193,7 @@ document.querySelectorAll('.slide').forEach((slide) => onScreen.observe(slide));
 updateChapter();
 addEventListener('scroll', updateChapter, { passive: true });
 addEventListener('resize', updateChapter);
-function openHash() {
+function openHash(behavior = 'instant') {
   const target = document.getElementById(location.hash.slice(1));
   if (!target?.matches('.slide, .details, .details [data-highlight]')) return;
   const section = target.closest('.chapter');
@@ -204,13 +204,13 @@ function openHash() {
     const button = section.querySelector(`[aria-controls="${details.id}"]`);
     revealDetails(button);
     if (target !== details) target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: 'instant' });
+    target.scrollIntoView({ behavior });
   } else {
-    section.scrollIntoView({ behavior: 'instant' });
+    section.scrollIntoView({ behavior });
   }
 }
 openHash();
-addEventListener('hashchange', openHash);
+addEventListener('hashchange', () => openHash(motion()));
 addEventListener('keydown', (e) => {
   if (e.target.closest('dialog')) return;
   if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(e.key))
