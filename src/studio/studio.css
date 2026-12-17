@@ -87,8 +87,7 @@ nav,
 .links a,
 footer a,
 footer .wrap,
-.close,
-h2 {
+.close {
   display: flex;
   align-items: center;
 }
@@ -204,15 +203,6 @@ footer a:first-child svg {
 h2 {
   font: 620 clamp(24px, 2.15vw, 36px)/1.2 var(--display);
   letter-spacing: -0.03em;
-  gap: 0.6em;
-}
-h2 span {
-  font:
-    600 0.47em/1.1 'Manrope Variable',
-    sans-serif;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
 }
 .controls {
   gap: 1.1em;
@@ -300,8 +290,12 @@ h2 span {
   gap: 0.8em;
   color: var(--accent);
 }
-.kicker svg {
+.kicker::before {
+  content: '';
   flex: none;
+  width: 0.65em;
+  height: 1.05em;
+  background: currentColor;
 }
 .title,
 h4,
@@ -514,6 +508,14 @@ footer {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .slide.in-view .kicker::before {
+    animation: cursor-blink 1.1s steps(1, end) infinite;
+  }
   .slide.in-view .mark {
     animation: reveal 0.62s cubic-bezier(0.15, 0.7, 0.35, 1) both;
   }
@@ -712,7 +714,6 @@ footer a:last-child svg {
   }
   h2 {
     font-size: 22px;
-    gap: 0.5em;
   }
   .controls {
     width: 100%;
@@ -766,9 +767,6 @@ footer a:last-child svg {
   .kicker {
     justify-content: center;
     font-size: 11px;
-  }
-  .kicker svg {
-    width: 15px;
   }
   .title,
   .title.wide,
@@ -950,9 +948,6 @@ footer a:last-child svg {
   .kicker {
     font-size: 10px;
     justify-content: start;
-  }
-  .kicker svg {
-    width: 13px;
   }
   .title,
   .title.wide,

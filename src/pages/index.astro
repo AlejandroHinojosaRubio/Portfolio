@@ -64,10 +64,7 @@ const arrow =
           <div class="wrap">
             {group > 0 && (
               <div class="toolbar">
-                <h2>
-                  <span>0{group}</span>
-                  {name}
-                </h2>
+                <h2>{name}</h2>
                 <div class="controls">
                   <button class="prev" aria-label={'Previous item in ' + name}>
                     <Fragment set:html={arrow} />
@@ -109,20 +106,7 @@ const arrow =
                     aria-roledescription={group ? 'slide' : undefined}
                   >
                     <div class="copy">
-                      <p class="kicker">
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="18"
-                          height="18"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="3.3"
-                          aria-hidden="true"
-                        >
-                          <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" />
-                        </svg>
-                        {item.period}
-                      </p>
+                      <p class="kicker">{item.period}</p>
                       <Title
                         class:list={[
                           'title',
