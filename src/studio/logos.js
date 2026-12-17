@@ -51,6 +51,22 @@ const marks = {
       ['M116 116h108v108h-108Z', '#8a9cac'],
     ],
   },
+  // The early roles share a symbol for wired and wireless networking.
+  networks: {
+    view: '0 0 360 300',
+    layers: [
+      ['M76 155H116V185A76 76 0 0 0 268 185V142H308V185A116 116 0 0 1 76 185Z', '#536cba'],
+      ['M0 49Q96-36 192 49L170 74Q96 9 22 74Z', '#43adae'],
+      ['M35 88Q96 34 157 88L135 113Q96 79 57 113Z', '#43adae'],
+      ['M67 146a29 29 0 1 0 58 0a29 29 0 1 0 -58 0Z', '#536cba'],
+      ['M230 8Q230 0 238 0H338Q346 0 346 8V107L317 145H259L230 107Z', '#46afbc'],
+      ['M230 78H346V107L317 145H259L230 107Z', '#4384bd'],
+      [
+        'M245 0v42h9V0Z M256 0v42h9V0Z M267 0v42h9V0Z M278 0v42h9V0Z M289 0v42h9V0Z M300 0v42h9V0Z M311 0v42h9V0Z M322 0v42h9V0Z',
+        '#ffedb9',
+      ],
+    ],
+  },
   uoc: {
     view: '0 0 486 368',
     layers: [

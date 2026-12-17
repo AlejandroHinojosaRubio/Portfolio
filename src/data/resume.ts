@@ -155,7 +155,7 @@ const myExperience: Experience[] = [
       company: "Grupo Mediapro",
       location: "Calvià",
       from: "Aug 2021",
-      to: "Oct 2021",
+      to: "Sep 2021",
       list: [
         "Provided technical support, maintenance, and improvements for IT infrastructure.",
         "Managed user accounts, permissions, and networks.",

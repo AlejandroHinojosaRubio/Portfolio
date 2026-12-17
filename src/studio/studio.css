@@ -639,7 +639,7 @@ footer a:last-child svg {
   }
 }
 @media (max-width: 990px) {
-  #projects .choice-name {
+  :is(#experience, #projects) .choice-name {
     display: none;
   }
   .brand {
@@ -660,7 +660,7 @@ footer a:last-child svg {
     gap: 0.86em;
     padding: 0 1.3em;
   }
-  #projects .choice {
+  :is(#experience, #projects) .choice {
     width: 54px;
   }
 }
@@ -727,7 +727,7 @@ footer a:last-child svg {
     gap: 3px;
   }
   .choice,
-  #projects .choice {
+  :is(#experience, #projects) .choice {
     width: clamp(44px, 12vw, 60px);
     padding: 0 0.4em;
   }

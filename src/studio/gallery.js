@@ -53,7 +53,7 @@ function setupGallery(section) {
     if (changed) {
       message.textContent =
         slides[i].getAttribute('aria-label') + ', ' + (i + 1) + ' of ' + slides.length;
-      if (visibleChapter === section && location.hash !== '#' + slides[i].id)
+      if (visibleChapter === section && location.hash !== '#details-' + slides[i].id)
         history.replaceState(null, '', '#' + slides[i].id);
     }
   }
@@ -126,6 +126,13 @@ function setupGallery(section) {
 function panelFor(button) {
   return document.getElementById(button.getAttribute('aria-controls'));
 }
+function revealDetails(button) {
+  const panel = panelFor(button);
+  panel.hidden = false;
+  button.setAttribute('aria-expanded', 'true');
+  panel.tabIndex = -1;
+  panel.focus({ preventScroll: true });
+}
 function collapse(button) {
   button.setAttribute('aria-expanded', 'false');
   panelFor(button).hidden = true;
@@ -134,6 +141,10 @@ for (const button of document.querySelectorAll('.expand')) {
   const panel = panelFor(button);
   const close = () => {
     collapse(button);
+    if (location.hash === '#' + panel.id) {
+      const parent = button.closest('.slide') ?? button.closest('.chapter');
+      history.replaceState(null, '', '#' + parent.id);
+    }
     button.focus({ preventScroll: true });
     button.closest('.chapter').scrollIntoView({ behavior: motion() });
   };
@@ -142,10 +153,8 @@ for (const button of document.querySelectorAll('.expand')) {
       close();
       return;
     }
-    panel.hidden = false;
-    button.setAttribute('aria-expanded', 'true');
-    panel.tabIndex = -1;
-    panel.focus({ preventScroll: true });
+    revealDetails(button);
+    history.replaceState(null, '', '#' + panel.id);
     if (!reduced.matches)
       panel.animate(
         [
@@ -181,10 +190,18 @@ addEventListener('scroll', updateChapter, { passive: true });
 addEventListener('resize', updateChapter);
 function openHash() {
   const target = document.getElementById(location.hash.slice(1));
-  if (!target?.classList.contains('slide')) return;
+  if (!target?.matches('.slide, .details')) return;
   const section = target.closest('.chapter');
-  galleries.get(section)?.selectHash(target.id);
-  section.scrollIntoView({ behavior: 'instant' });
+  const details = target.classList.contains('details');
+  const slideId = details ? target.id.slice('details-'.length) : target.id;
+  galleries.get(section)?.selectHash(slideId);
+  if (details) {
+    const button = section.querySelector(`[aria-controls="${target.id}"]`);
+    revealDetails(button);
+    target.scrollIntoView({ behavior: 'instant' });
+  } else {
+    section.scrollIntoView({ behavior: 'instant' });
+  }
 }
 openHash();
 addEventListener('hashchange', openHash);
