@@ -438,6 +438,8 @@ footer {
   -webkit-user-select: none;
 }
 #profile .art {
+  aspect-ratio: 1312 / 1199;
+  max-width: 73.3svh;
   cursor: default;
 }
 .guides {
@@ -451,9 +453,6 @@ footer {
 }
 .grid-lines {
   opacity: 0.23;
-}
-.construction {
-  opacity: 0.27;
 }
 .registration {
   opacity: 0.67;
@@ -476,9 +475,6 @@ footer {
 }
 [data-logo='harbiz'] .mark {
   inset: 21.667% 11%;
-}
-[data-logo='profile'] .mark {
-  inset: 21.667% 15.484%;
 }
 [data-logo='eisi'] .mark svg {
   font-family: 'Manrope Variable', sans-serif;
@@ -754,6 +750,11 @@ footer a:last-child svg {
   #profile .slide {
     align-content: center;
     grid-template-rows: auto auto;
+    padding-block: 14px 20px;
+  }
+  #profile .art {
+    width: min(96%, 40.5svh, 510px);
+    margin-bottom: clamp(16px, 3.8svh, 36px);
   }
   .art {
     grid-row: 1;
@@ -861,6 +862,10 @@ footer a:last-child svg {
   #profile {
     --profile-bar: 56px;
   }
+  #profile .art {
+    width: min(90%, 37svh);
+    margin-bottom: 12px;
+  }
   .art {
     width: min(82%, 35svh);
     margin-bottom: 10px;
@@ -935,7 +940,8 @@ footer a:last-child svg {
     padding: 9px 0;
     min-height: calc(100svh - var(--header) - var(--toolbar));
   }
-  .art {
+  .art,
+  #profile .art {
     justify-self: end;
     align-self: center;
     width: 92%;

@@ -1,18 +1,5 @@
 // Closed vector paths in each mark’s native coordinate system.
 const marks = {
-  profile: {
-    view: '0 0 473 300',
-    layers: [
-      [
-        'M0 300L119 14Q125 0 141 0H212L252 300H172L166 244H110L133 182H160L149 94L79 287Q74 300 57 300Z',
-        '#6d74bf',
-      ],
-      [
-        'M235 0H303L309 112H381L398 12Q401 0 414 0H473L429 285Q426 300 409 300H350L370 179H315L324 300H275Z',
-        '#4498a6',
-      ],
-    ],
-  },
   harbiz: {
     view: '0 0 714 408',
     layers: [
