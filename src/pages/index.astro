@@ -106,7 +106,20 @@ const arrow =
                     aria-roledescription={group ? 'slide' : undefined}
                   >
                     <div class="copy">
-                      <p class="kicker">{item.period}</p>
+                      <p class="kicker">
+                        <svg
+                          class="prompt"
+                          viewBox="0 0 22 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          aria-hidden="true"
+                        >
+                          <path d="M2 2.5 9 8 2 13.5" />
+                          <path class="cursor" d="M11 13.5H21" />
+                        </svg>
+                        {item.period}
+                      </p>
                       <Title
                         class:list={[
                           'title',

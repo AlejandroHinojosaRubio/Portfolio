@@ -290,12 +290,10 @@ h2 {
   gap: 0.8em;
   color: var(--accent);
 }
-.kicker::before {
-  content: '';
+.prompt {
   flex: none;
-  width: 0.65em;
-  height: 1.05em;
-  background: currentColor;
+  width: 1.65em;
+  height: 1.2em;
 }
 .title,
 h4,
@@ -513,7 +511,7 @@ footer {
       opacity: 0;
     }
   }
-  .slide.in-view .kicker::before {
+  .slide.in-view .prompt .cursor {
     animation: cursor-blink 1.1s steps(1, end) infinite;
   }
   .slide.in-view .mark {
